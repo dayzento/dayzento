@@ -73,7 +73,7 @@ for (const f of ['CNAME', '.nojekyll']) copyFileSync(join(ROOT, f), join(OUT, f)
 
 /* ---------- checks ---------- */
 // Every local file a page links to exists in docs/. PENDING: pages P2S9-4b adds; empty it then.
-const PENDING = new Set(['play.html', 'privacy.html', 'terms.html', 'sw.js']);
+const PENDING = new Set(['privacy.html', 'terms.html', 'sw.js']);
 const pending = new Set();
 for (const f of walk(OUT).filter(f => f.endsWith('.html'))) {
   const html = read(join(OUT, f));

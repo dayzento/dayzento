@@ -1,0 +1,5 @@
+/* DayZento website: the game page's own rules (P2S9-4b, from the v8 mockup's play.html head style). Loaded after tw.css. */
+body{font-family:'Inter',system-ui,sans-serif}
+.font-ui{font-family:'Plus Jakarta Sans','Inter',sans-serif}
+.num{font-variant-numeric:tabular-nums}
+:focus-visible{outline:3px solid #E59B38;outline-offset:2px}
