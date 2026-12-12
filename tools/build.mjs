@@ -46,13 +46,67 @@ function removeState(html, state) {
   return [html, ids];
 }
 
+/* ---------- legal pages from the app repo's docs (P2S9-4b) ---------- */
+// privacy.html and terms.html are made word for word from the page part of each document (its title
+// down); the notes above it are never published. Ronak locks each document; the site never edits it.
+const RELEASE = 'C:/dev/Mobile App/Budget app/docs/release';
+const LEGAL = [
+  { file: 'privacy.html', md: 'privacy_policy.md', title: '# DayZento Privacy Policy', name: 'Privacy Policy', desc: 'How the DayZento app and website handle your information.' },
+  { file: 'terms.html', md: 'terms.md', title: '# Terms of Use', name: 'Terms of Use', desc: 'Terms for using the DayZento app and website.' },
+];
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+/** The mockup's buildPrivacy() converter: headings, paragraphs, bullets, bold, links; [placeholders] marked. */
+function mdToHtml(md) {
+  const inline = t => esc(t)
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\[([^\]]+)\]\(((?:https?|mailto):[^)]+)\)/g, '<a class="font-semibold text-amber-ink dark:text-amber-glow underline" href="$2">$1</a>')
+    .replace(/\[(Developer name|Effective date|Country)\]/g, '<mark>[$1]</mark>')
+    .replace(/`([^`]+)`/g, '$1');
+  const out = []; let list = null;
+  const flush = () => { if (list) { out.push('<ul>' + list.map(li => `<li>${inline(li)}</li>`).join('') + '</ul>'); list = null; } };
+  for (const line of md.split(/\r?\n/)) {
+    if (/^- /.test(line)) { (list ||= []).push(line.slice(2)); continue; }
+    flush();
+    if (!line.trim()) continue;
+    if (line.startsWith('### ')) out.push(`<h3>${inline(line.slice(4))}</h3>`);
+    else if (line.startsWith('## ')) out.push(`<h2>${inline(line.slice(3))}</h2>`);
+    else if (line.startsWith('# ')) out.push(`<h1 class="font-ui text-3xl sm:text-4xl font-extrabold text-ink-deep dark:text-white tracking-tight">${inline(line.slice(2))}</h1>`);
+    else out.push(`<p>${inline(line)}</p>`);
+  }
+  flush();
+  return out.join('\n      ');
+}
+/** One legal page: the template filled with the document's page part. */
+function legal({ file, md, title, name, desc }) {
+  const text = read(join(RELEASE, md));
+  const at = text.indexOf('\n' + title + '\n');
+  if (at < 0 || text.indexOf('\n' + title + '\n', at + 1) >= 0) throw new Error(`${md}: page title "${title}" not found once`);
+  const page = text.slice(at + 1), body = mdToHtml(page);
+  // Word for word: the page's text equals the document's, with only the markdown marks taken off.
+  const plain = s => s.replace(/\s+/g, ' ').trim();
+  const fromMd = plain(page.replace(/^#+ |^- /gm, '').replace(/\*\*|`/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1'));
+  const fromHtml = plain(body.replace(/<\/?(strong|a|mark)\b[^>]*>/g, '').replace(/<[^>]+>/g, ' ')
+    .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&'));
+  if (fromMd !== fromHtml) throw new Error(`${file}: text differs from ${md}`);
+  const vals = { TITLE: name, DESCRIPTION: desc, PATH: file.replace(/\.html$/, ''), BODY: body };
+  return read(join(SRC, '_legal.html')).replace(/\{\{(\w+)\}\}/g, (_, k) => { if (!(k in vals)) throw new Error(`_legal.html: {{${k}}}`); return vals[k]; });
+}
+
 /* ---------- build ---------- */
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
+const pages = [];
 for (const f of walk(SRC)) {
+  if (f.startsWith('_')) continue; // templates
   mkdirSync(dirname(join(OUT, f)), { recursive: true });
   if (!f.endsWith('.html')) { copyFileSync(join(SRC, f), join(OUT, f)); continue; }
-  let html = read(join(SRC, f));
+  pages.push([f, read(join(SRC, f))]);
+}
+for (const l of LEGAL) {
+  if (existsSync(join(SRC, l.file))) throw new Error(`src/${l.file}: made by the build, not a source`);
+  pages.push([l.file, legal(l)]);
+}
+for (let [f, html] of pages) {
   // The launch state is one class on <html>; site.css hides the other state's lines as a second guard.
   html = html.replace(/<html lang="en"( class="([^"]*)")?>/, (_, __, c) => `<html lang="en" class="${c ? c + ' ' : ''}st-${STATE}">`);
   if (!html.includes(`st-${STATE}`)) throw new Error(`${f}: no <html lang="en"> to mark`);
@@ -73,7 +127,7 @@ for (const f of ['CNAME', '.nojekyll']) copyFileSync(join(ROOT, f), join(OUT, f)
 
 /* ---------- checks ---------- */
 // Every local file a page links to exists in docs/. PENDING: pages P2S9-4b adds; empty it then.
-const PENDING = new Set(['privacy.html', 'terms.html', 'sw.js']);
+const PENDING = new Set(['sw.js']);
 const pending = new Set();
 for (const f of walk(OUT).filter(f => f.endsWith('.html'))) {
   const html = read(join(OUT, f));
@@ -87,8 +141,12 @@ for (const f of walk(OUT).filter(f => f.endsWith('.html'))) {
 }
 if (pending.size) console.log(`not built yet (P2S9-4b): ${[...pending].join(', ')}`);
 // Public text rules (decisions.md "Website mix v8 and v1.0" 1; P2S7-2: no Bank SMS at 1.0.0; founder_story.md).
+// One exception, waiting for Ronak (P2S9-4b): the locked privacy policy's section 11 names Bank SMS as
+// "not part of this version"; it is allowed on privacy.html only, word for word, until he decides.
+const POLICY_SMS = 'Bank SMS, for example, is not part of this version; if it is added later, this policy will say so first.';
 for (const f of walk(OUT).filter(f => /\.(html|js)$/.test(f))) {
-  const t = read(join(OUT, f));
+  let t = read(join(OUT, f));
+  if (f === 'privacy.html') t = t.split(POLICY_SMS).join('');
   for (const m of t.matchAll(/ad-free(?! in v1\.0)/gi)) throw new Error(`${f}: "ad-free" without "in v1.0" at ${m.index}`);
   if (/bank sms|hisab kitab/i.test(t)) throw new Error(`${f}: Bank SMS or Hisab Kitab named`);
 }
