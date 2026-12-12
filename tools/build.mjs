@@ -1,4 +1,5 @@
-// DayZento website build (P2S9-4, 13 Dec 2026). Run: node tools/build.mjs [--state test|live]
+// DayZento website build (P2S9-4, 13 Dec 2026). Run: node tools/build.mjs [--state test|live] [--deploy]
+//   --deploy  also refuse (exit 1) while a placeholder remains: see "deploy check" at the end (P2S9-4c)
 // Writes the site from src/ to docs/, which GitHub Pages serves once Ronak says go (main, folder /docs).
 //   --state test  closed test: "Join the test" lines stay (default)
 //   --state live  on Google Play: "Get the app" lines stay
@@ -246,3 +247,22 @@ for (const f of walk(OUT).filter(f => /\.(html|js)$/.test(f))) {
   if (/bank sms|hisab kitab/i.test(t)) throw new Error(`${f}: Bank SMS or Hisab Kitab named`);
 }
 console.log(`built docs/ (state ${STATE}): ${walk(OUT).length} files`);
+
+/* ---------- deploy check (P2S9-4c) ---------- */
+// node tools/build.mjs --state test|live --deploy refuses to finish while anything below is still a placeholder,
+// so a half-ready site cannot be pushed to main by mistake. Without --deploy the same list is printed as a note.
+// Set SMS_DECISION_PENDING to false once Ronak decides the policy's Bank SMS sentence (open_questions.md,
+// "Website test site"; kept open until before the final live app build).
+const SMS_DECISION_PENDING = true;
+const blockers = [];
+for (const f of ['privacy.html', 'terms.html']) {
+  for (const m of read(join(OUT, f)).matchAll(/\[(Developer name|Effective date|Country)\]/g)) blockers.push(`${f}: placeholder [${m[1]}]`);
+}
+for (const m of read(join(OUT, 'index.html')).matchAll(/class="soon">([^<]*)</g)) blockers.push(`index.html: placeholder "${m[1]}"`);
+if (/APP_ID_PENDING/.test(read(join(OUT, 'js', 'site.js')))) blockers.push('js/site.js: the app ID in PLAY_URL is not confirmed (APP_ID_PENDING marker)');
+if (/Status: \*\*not locked/.test(read(join(RELEASE, 'terms.md')))) blockers.push('terms.md: not locked by Ronak');
+if (SMS_DECISION_PENDING) blockers.push('privacy.html: the Bank SMS sentence in section 11 waits for Ronak (SMS_DECISION_PENDING)');
+if (process.argv.includes('--deploy')) {
+  if (blockers.length) { console.error(`NOT READY TO DEPLOY (${blockers.length}):\n  ${blockers.join('\n  ')}`); process.exit(1); }
+  console.log('deploy check passed');
+} else if (blockers.length) console.log(`deploy blockers (${blockers.length}; --deploy refuses):\n  ${blockers.join('\n  ')}`);

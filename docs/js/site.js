@@ -1,7 +1,7 @@
 /* DayZento website page script (P2S9-4, v8's inline script moved to a file). Loaded after qrcode.js, before v8.js. */
   {
   /* Set these after launch. PLAY_URL: the real listing address. RATING: only real Google Play numbers, e.g. { stars: 4.6, count: 120 }. */
-  const PLAY_URL = 'https://play.google.com/store/apps/details?id=com.dayzento.app';
+  const PLAY_URL = 'https://play.google.com/store/apps/details?id=com.dayzento.app'; // APP_ID_PENDING: remove this marker once the app ID is chosen (build.mjs --deploy refuses while it is here)
   const RATING = null;
   const EMAIL = 'dayzento@gmail.com';
 
