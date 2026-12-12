@@ -7,6 +7,7 @@
 import { readFileSync, writeFileSync, mkdirSync, rmSync, readdirSync, statSync, copyFileSync, existsSync } from 'node:fs';
 import { join, dirname, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = join(ROOT, 'src'), OUT = join(ROOT, 'docs');
@@ -125,21 +126,36 @@ for (let [f, html] of pages) {
 }
 for (const f of ['CNAME', '.nojekyll']) copyFileSync(join(ROOT, f), join(OUT, f));
 
+/* ---------- search engines and the offline cache (P2S9-4b) ---------- */
+// Point 23 of the mockup: the public pages, at the same addresses as their canonical links.
+const PUB = ['', 'play', 'privacy', 'terms'];
+writeFileSync(join(OUT, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+  PUB.map(p => `  <url><loc>https://dayzento.com/${p}</loc></url>\n`).join('') + '</urlset>\n');
+writeFileSync(join(OUT, 'robots.txt'), 'User-agent: *\nAllow: /\n\nSitemap: https://dayzento.com/sitemap.xml\n');
+// sw.js: CORE is every file a visitor's browser uses (not the files for GitHub or search engines, and not
+// 404.html, which is only for a wrong address); VERSION is a hash of them, so it changes only when one does.
+const NOT_CORE = new Set(['sw.js', '404.html', 'CNAME', '.nojekyll', 'robots.txt', 'sitemap.xml']);
+const core = walk(OUT).filter(f => !NOT_CORE.has(f)).sort();
+const hash = createHash('sha256');
+for (const f of core) hash.update(f + '\0').update(readFileSync(join(OUT, f)));
+const sw = read(join(SRC, 'sw.js'));
+if (!sw.includes('__BUILD__') || !sw.includes('__CORE__')) throw new Error('src/sw.js: __BUILD__ or __CORE__ missing');
+writeFileSync(join(OUT, 'sw.js'), sw.replace('__BUILD__', hash.digest('hex').slice(0, 12))
+  .replace('__CORE__', JSON.stringify(['./', ...core]).replace(/","/g, '", "')));
+
 /* ---------- checks ---------- */
-// Every local file a page links to exists in docs/. PENDING: pages P2S9-4b adds; empty it then.
-const PENDING = new Set(['sw.js']);
-const pending = new Set();
+// Every local file a page links to exists in docs/, and so does every file sw.js saves.
+for (const u of core) if (!existsSync(join(OUT, u))) throw new Error(`sw.js: missing ${u}`);
+for (const f of ['sw.js', 'offline.html', 'play.html']) if (!existsSync(join(OUT, f))) throw new Error(`missing ${f}`);
 for (const f of walk(OUT).filter(f => f.endsWith('.html'))) {
   const html = read(join(OUT, f));
   for (const m of html.matchAll(/\s(?:href|src)="([^"#?]+)[^"]*"/g)) {
     const u = m[1];
     if (/^(https?:|mailto:|tel:|data:|\/\/)/.test(u)) continue;
     if (existsSync(join(OUT, dirname(f), u))) continue;
-    if (PENDING.has(u)) { pending.add(u); continue; }
     throw new Error(`${f}: missing ${u}`);
   }
 }
-if (pending.size) console.log(`not built yet (P2S9-4b): ${[...pending].join(', ')}`);
 // Public text rules (decisions.md "Website mix v8 and v1.0" 1; P2S7-2: no Bank SMS at 1.0.0; founder_story.md).
 // One exception, waiting for Ronak (P2S9-4b): the locked privacy policy's section 11 names Bank SMS as
 // "not part of this version"; it is allowed on privacy.html only, word for word, until he decides.
