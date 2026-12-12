@@ -92,7 +92,7 @@
       html: () => sbar() + appbar('Add expense', 'Itemized') + `
         <div class="${card} p-4"><div class="flex justify-between font-bold"><span>🥬 Vegetables &amp; Fruits</span><span data-tot class="num text-amber-ink dark:text-amber-glow">₹0</span></div>
           <div class="text-xs text-ink-muted dark:text-slate-400 mt-0.5" data-cnt>0 items · 1 entry</div>
-          <div data-rows class="mt-3 space-y-1.5" style="min-height:164px"></div></div>
+          <div data-rows class="mt-3 space-y-1.5 dz-minh164"></div></div>
         <div class="mx-4 mt-3 flex gap-2"><button type="button" data-add class="flex-1 h-11 rounded-xl bg-ink-deep text-cream dark:bg-amber-warm dark:text-ink-deep text-sm font-bold">+ Add next item</button></div>
         <div class="mt-auto m-4 h-12 rounded-2xl bg-amber-warm text-ink-deep font-extrabold grid place-items-center">Save one entry</div>`,
       data: [['Potatoes (2 kg)', 40], ['Tomatoes (1 kg)', 60], ['Watermelon', 80], ['Mangoes (1 kg)', 180]],
@@ -127,10 +127,10 @@
       html: () => sbar() + appbar('Budget', 'December') + `
         <div class="mx-4 rounded-2xl bg-ink-deep text-cream p-4"><div class="flex justify-between text-xs text-slate-300"><span>Spent this month</span><span>Safe to spend</span></div>
           <div class="flex justify-between items-end"><b data-sp class="font-ui text-2xl num">₹7,450</b><b data-sf class="font-ui text-lg text-amber-glow num">₹10,550</b></div>
-          <div class="mt-2 h-2.5 rounded-full bg-white/15 overflow-hidden"><div data-m class="h-full bg-amber-warm bar-fill" style="width:0%"></div></div>
+          <div class="mt-2 h-2.5 rounded-full bg-white/15 overflow-hidden"><div data-m class="h-full bg-amber-warm bar-fill dz-w0"></div></div>
           <div data-ml class="mt-1.5 text-xs text-slate-300">41% of ₹18,000 · last 7 days ₹2,310</div></div>
         <div class="${card} mt-3 p-4 space-y-2"><div class="flex justify-between text-xs font-semibold"><span>Groceries · ₹6,000 limit</span><span data-amt class="num font-bold">₹3,600</span></div>
-          <div class="h-3 rounded-full bg-cream-soft dark:bg-white/15 overflow-hidden"><div data-c class="h-full rounded-full bg-emerald-500 bar-fill" style="width:0%"></div></div>
+          <div class="h-3 rounded-full bg-cream-soft dark:bg-white/15 overflow-hidden"><div data-c class="h-full rounded-full bg-emerald-500 bar-fill dz-w0"></div></div>
           <div data-pill class="text-xs font-bold text-emerald-700 dark:text-emerald-300">On track · 60%</div>
           <div class="flex gap-1.5 pt-1"><button type="button" data-p="60|3600" class="flex-1 h-9 rounded-lg border border-cream-border dark:border-white/15 text-xs font-bold">60%</button><button type="button" data-p="85|5100" class="flex-1 h-9 rounded-lg border border-cream-border dark:border-white/15 text-xs font-bold text-amber-ink dark:text-amber-glow">85%</button><button type="button" data-p="105|6300" class="flex-1 h-9 rounded-lg border border-cream-border dark:border-white/15 text-xs font-bold text-red-700 dark:text-red-300">105%</button></div></div>
         <div class="${card} mt-3 px-4 py-3 flex justify-between text-xs"><span class="font-semibold">Dine out · ₹2,500 limit</span><span class="num font-bold">₹900</span></div>`,
@@ -153,7 +153,7 @@
     dues: {
       html: () => sbar() + appbar('To get &amp; to pay', 'To get ₹3,000') + `
         <div class="${card} p-4 space-y-2.5"><div class="flex justify-between font-bold"><span>Friend · lent ₹5,000</span><span data-left class="num text-emerald-700 dark:text-emerald-300">₹3,000 left</span></div>
-          <div class="h-2.5 rounded-full bg-cream-soft dark:bg-white/10 overflow-hidden"><div data-bar class="h-full rounded-full bg-emerald-600 bar-fill" style="width:40%"></div></div>
+          <div class="h-2.5 rounded-full bg-cream-soft dark:bg-white/10 overflow-hidden"><div data-bar class="h-full rounded-full bg-emerald-600 bar-fill dz-w40"></div></div>
           <div data-hist class="space-y-1 text-xs text-ink-muted dark:text-slate-400"></div>
           <div class="flex gap-2 pt-1"><button type="button" data-log class="flex-1 h-10 rounded-xl bg-ink-deep text-cream dark:bg-amber-warm dark:text-ink-deep text-xs font-bold">+ Log ₹1,000 back</button><button type="button" data-settle class="h-10 px-3 rounded-xl border border-cream-border dark:border-white/15 text-xs font-bold">Settle</button></div></div>
         <div class="${card} mt-3 px-4 py-3 flex justify-between text-xs"><span class="font-semibold">Settle · Write off</span><span class="text-ink-muted dark:text-slate-400">one tap each</span></div>`,
@@ -167,7 +167,7 @@
     todo: {
       html: () => sbar() + appbar('To-do', '🔍') + `
         <div data-drag class="v8-drag mx-4 flex gap-1.5 text-xs font-bold"><span class="v8-add px-3 py-1.5 rounded-full">+ List</span><span class="px-3 py-1.5 rounded-full bg-ink-deep text-cream dark:bg-amber-warm dark:text-ink-deep">Supermarket run</span><span class="px-3 py-1.5 rounded-full bg-cream-soft dark:bg-white/10">Home errands</span><span class="px-3 py-1.5 rounded-full bg-cream-soft dark:bg-white/10">Pharmacy</span><span class="px-3 py-1.5 rounded-full bg-cream-soft dark:bg-white/10">Festival prep</span></div>
-        <div class="${card} mt-3 p-3"><div data-list class="space-y-1.5" style="min-height:150px"></div>
+        <div class="${card} mt-3 p-3"><div data-list class="space-y-1.5 dz-minh150"></div>
           <div class="mt-2 flex justify-between"><button type="button" data-clear class="h-9 px-3 rounded-lg text-xs font-bold text-amber-ink dark:text-amber-glow">Clear done</button></div></div>`,
       bind(el) { const base = () => [['Cooking oil 1 L', 0], ['Toor dal & spices', 0], ['Bath soap pack', 1], ['Detergent', 0]]; let items = base();
         const draw = () => { el.querySelector('[data-list]').innerHTML = items.length ? items.map((t, i) => `<button type="button" data-i="${i}" aria-pressed="${!!t[1]}" class="w-full min-h-10 px-3 rounded-xl bg-cream dark:bg-ink-midnight border border-cream-border dark:border-white/10 flex items-center gap-2.5 text-left ${t[1] ? 'opacity-60' : ''}"><span class="w-5 h-5 rounded-full grid place-items-center text-[11px] shrink-0 ${t[1] ? 'bg-ink-deep text-cream dark:bg-amber-warm dark:text-ink-deep' : 'border-2 border-cream-border dark:border-white/25'}">${t[1] ? '✓' : ''}</span><span class="${t[1] ? 'line-through' : 'font-medium'}" data-t></span></button>`).join('') : '<p class="text-center text-ink-muted dark:text-slate-400 py-6">All clear!</p>'; el.querySelectorAll('[data-list] [data-t]').forEach((n, i) => { n.textContent = items[i][0]; }); };
@@ -177,7 +177,7 @@
       play() {}
     },
     widget: {
-      html: () => `<div class="absolute inset-0" style="background:linear-gradient(160deg,#354761,#151E2C 70%)"></div><div class="relative text-cream flex flex-col h-full">` + sbar() + `
+      html: () => `<div class="absolute inset-0 dz-ink-grad"></div><div class="relative text-cream flex flex-col h-full">` + sbar() + `
         <div class="mx-4 mt-6 rounded-3xl bg-cream text-ink-deep p-4 shadow-lg"><div class="flex items-center justify-between gap-3">
           <button type="button" data-amt class="text-left"><span class="flex items-center gap-1.5 text-xs font-bold text-ink-muted"><span class="w-2 h-2 rounded-full bg-amber-warm"></span>Today</span><span class="block font-ui text-3xl font-extrabold num">₹340</span></button>
           <button type="button" data-add class="h-11 px-4 rounded-2xl bg-ink-deep text-cream font-bold text-sm">+ Add</button></div>

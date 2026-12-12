@@ -29,4 +29,10 @@ input[type=range].dz::-moz-range-thumb{width:22px;height:22px;border-radius:50%;
 @media (min-width:1024px){.step[data-active=true] .badge{background:#E59B38;color:#182230}}
 details>summary{list-style:none;cursor:pointer}details>summary::-webkit-details-marker{display:none}
 details[open] .plus{transform:rotate(45deg)}
+/* P2S9-4b: v8's inline style="" attributes as classes, so the CSP needs no 'unsafe-inline' for styles.
+   Bar widths are only the starting values; the scripts then set element.style.width, which the CSP allows. */
+.dz-balance{text-wrap:balance}
+.dz-w0{width:0%}.dz-w40{width:40%}.dz-w41{width:41%}.dz-w48{width:48%}.dz-w52{width:52%}
+.dz-minh150{min-height:150px}.dz-minh164{min-height:164px}
+.dz-ink-grad{background:linear-gradient(160deg,#354761,#151E2C 70%)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}

@@ -163,6 +163,9 @@ const POLICY_SMS = 'Bank SMS, for example, is not part of this version; if it is
 for (const f of walk(OUT).filter(f => /\.(html|js)$/.test(f))) {
   let t = read(join(OUT, f));
   if (f === 'privacy.html') t = t.split(POLICY_SMS).join('');
+  // No style="" in a page or a script's markup (P2S9-4b): the CSP allows no inline styles; use a class in page.css.
+  // qrcode.js is the library as shipped: only its table and img output (unused) write style; createSvgTag does not.
+  if (f !== 'js/qrcode.js' && /\sstyle="/.test(t)) throw new Error(`${f}: an inline style="" attribute; move it to a class`);
   for (const m of t.matchAll(/ad-free(?! in v1\.0)/gi)) throw new Error(`${f}: "ad-free" without "in v1.0" at ${m.index}`);
   if (/bank sms|hisab kitab/i.test(t)) throw new Error(`${f}: Bank SMS or Hisab Kitab named`);
 }
