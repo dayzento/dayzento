@@ -1,0 +1,252 @@
+/* Draft v8 "the mix" (P2S9-3g, 12 Dec 2026): Ronak's 28 locked points (record 2026-12-12_p2s9_3.md, 5e).
+   Plain CSS on top of tw.css and v7.css, so no new Tailwind build. Each block names its point.
+   Written to move into the real site as it is: brand colours only (#C97A12 amber ink, #E59B38 amber warm,
+   #F7C97B amber glow, #182230 ink deep), no layout tricks that depend on the mockup. */
+
+/* Point 8, 15: the amber Z where DayZento is shown as a name. */
+.v8-z{color:#C97A12}
+.dark .v8-z{color:#E59B38}
+
+/* Point 1, 2, 10: the hero card from v4 (Quick Add works, see v8.js). */
+.v8-card{width:100%;max-width:420px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.v8-main{border-radius:24px;background:#182230;color:#FBF7EF;padding:20px 22px;box-shadow:0 24px 50px -24px rgba(24,34,48,.55);border:1px solid rgba(255,255,255,.1)}
+.v8-top{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:600;color:#CBD5E1;margin-bottom:4px}
+.v8-ok{padding:2px 10px;border-radius:999px;background:rgba(16,185,129,.2);color:#6EE7B7;font-weight:700}
+.v8-nums{display:flex;justify-content:space-between;align-items:flex-end;gap:8px}
+.v8-lbl{font-size:11px;color:#CBD5E1}
+.v8-big{font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:30px;font-weight:800;color:#fff;line-height:1.15}
+.v8-safe{font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:20px;font-weight:800;color:#F7C97B;text-align:right}
+.v8-bar{margin-top:12px;height:10px;border-radius:999px;background:rgba(255,255,255,.15);overflow:hidden}
+.v8-bar>i{display:block;height:100%;border-radius:999px;background:#E59B38;transition:width .5s}
+.v8-qrow{margin-top:14px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;font-size:11px;color:#CBD5E1}
+.v8-qs{display:flex;gap:6px}
+.v8-r{text-align:right}
+.v8-q{min-height:36px;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);font-size:12px;font-weight:700;color:#fff}
+.v8-q:hover,.v8-q:focus-visible{border-color:#E59B38}
+.v8-q:active{transform:scale(.96)}
+.v8-said{margin-top:6px;min-height:16px;font-size:12px;font-weight:700;color:#6EE7B7}
+.v8-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.v8-mini{border-radius:18px;background:#fff;border:1px solid #EADFCB;padding:14px 16px}
+.dark .v8-mini{background:#182230;border-color:rgba(255,255,255,.1)}
+.v8-mini b{display:block;font-size:11px;color:#B5651D}
+.dark .v8-mini b{color:#F7C97B}
+.v8-mini b.g{color:#047857}
+.dark .v8-mini b.g{color:#6EE7B7}
+.v8-mini strong{display:block;margin-top:4px;font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:14px;font-weight:800;color:#182230}
+.dark .v8-mini strong{color:#fff}
+.v8-mini span{display:block;margin-top:2px;font-size:11px;color:#5B6B82}
+.dark .v8-mini span{color:#94A3B8}
+.v8-note{font-size:11px;text-align:center;color:#5B6B82}
+.dark .v8-note{color:#94A3B8}
+.v8-lead strong{color:#182230;font-weight:700}
+.dark .v8-lead strong{color:#fff}
+
+/* Point 3, 7: bigger amber eyebrows with a short bar; smaller section headings. */
+#compare .max-w-xl>div:first-child,#features .max-w-2xl>div:first-child{display:flex;align-items:center;gap:10px;font-size:18px;color:#C97A12}
+#compare .max-w-xl>div:first-child::before,#features .max-w-2xl>div:first-child::before{content:"";width:28px;height:3px;border-radius:2px;background:currentColor;flex:none}
+.dark #compare .max-w-xl>div:first-child,.dark #features .max-w-2xl>div:first-child{color:#F7C97B}
+#compare h2{font-size:24px}
+#features .max-w-2xl h2{font-size:24px}
+@media (min-width:640px){
+  #compare .max-w-xl>div:first-child,#features .max-w-2xl>div:first-child{font-size:21px}
+  #compare h2{font-size:29px}
+  #features .max-w-2xl h2{font-size:38px}
+}
+/* Point 4: bigger Before and With chips. */
+#compare .panel>figure>span:first-child{font-size:15px;padding:6px 14px}
+@media (min-width:640px){#compare .panel>figure>span:first-child{font-size:16px}}
+
+/* Point 28: pill rows stay one row and scroll sideways; the edge fades only while more is hidden (v8.js sets .v8-more). */
+.v8-row{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.v8-row::-webkit-scrollbar{display:none}
+.v8-row>*{flex:none}
+.v8-row.v8-more{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
+/* P2S9-3i point 1: from tablet width up a mouse cannot swipe, so the rows wrap and every pill shows. */
+@media (min-width:768px){.v8-row{flex-wrap:wrap;overflow:visible}.v8-row.v8-more{-webkit-mask-image:none;mask-image:none}}
+
+/* Point 26: Before | With DayZento switch on phones (built by v8.js). */
+.v8-ba{display:none}
+@media (max-width:767px){
+  .v8-ba{display:inline-flex;justify-self:start;border-radius:999px;background:#F1E8D8;padding:4px;font-size:14px;font-weight:700}
+  .dark .v8-ba{background:rgba(255,255,255,.08)}
+  .v8-ba button{min-height:40px;padding:0 16px;border-radius:999px;color:#5B6B82}
+  .dark .v8-ba button{color:#CBD5E1}
+  .v8-ba button[aria-pressed=true]{background:#182230;color:#FBF7EF}
+  .dark .v8-ba button[aria-pressed=true]{background:#E59B38;color:#182230}
+  .panel[data-v8s="0"]>figure:nth-of-type(2),.panel[data-v8s="1"]>figure:nth-of-type(1){display:none}
+  .panel>figure{touch-action:pan-y}
+}
+
+/* Point 9, 11: icon lines per feature, "Try it" on each example, the typed amount box. */
+.v8-pts{margin-top:10px;display:grid;gap:6px;max-width:32rem;font-size:15px;line-height:1.45;color:#5B6B82}
+.dark .v8-pts{color:#CBD5E1}
+.v8-pts li{display:flex;gap:10px;align-items:flex-start}
+.v8-pts li>span:first-child{flex:none;width:26px;height:26px;border-radius:9px;display:grid;place-items:center;background:#FDF1DC;font-size:14px}
+.dark .v8-pts li>span:first-child{background:rgba(255,255,255,.08)}
+.v8-try{display:block;width:100%;text-align:left;cursor:pointer}
+.v8-try:hover,.v8-try:focus-visible{border-color:#E59B38}
+.v8-try-l{float:right;margin-left:8px;padding:2px 10px;border-radius:999px;background:#E59B38;color:#182230;font-size:12px;font-weight:800}
+.v8-amt{width:100%;background:transparent;border:0;border-bottom:2px solid #E59B38;outline:0;font:inherit;color:inherit;padding:0}
+/* Point 11: less gap between feature steps on wide screens. */
+@media (min-width:1024px){#steps .step{min-height:58vh}}
+/* P2S9-3k (Ronak): on wide screens the step card has no frame. In dark mode the
+   .dark border rule out-ranked lg:border-transparent, so a faint outline showed. */
+@media (min-width:1024px){.dark #steps .step>article{border-color:transparent}}
+
+/* Point 12: To-do list pills scroll sideways by drag, "+ List" first. */
+.v8-drag{overflow-x:auto;scrollbar-width:none;cursor:grab;touch-action:pan-x;user-select:none}
+.v8-drag::-webkit-scrollbar{display:none}
+.v8-drag>span{flex:none}
+.v8-drag.v8-grab{cursor:grabbing}
+.v8-add{border:1.5px dashed #E59B38;color:#B5651D}
+.dark .v8-add{color:#F7C97B}
+
+/* Point 13: the widget screen's "Backup saved" file card. */
+.v8-file{display:flex;align-items:center;gap:12px;border-radius:18px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);padding:12px 14px;font-size:12px}
+.v8-file b{display:block;font-size:14px}
+.v8-file small{display:block;color:#CBD5E1;font-size:11px}
+.v8-file-ic{width:36px;height:42px;flex:none;border-radius:6px 14px 6px 6px;background:#FBF7EF;color:#182230;display:grid;place-items:center;font-size:10px;font-weight:800}
+.v8-file-ok{margin-left:auto;color:#6EE7B7;font-weight:800;font-size:16px}
+
+/* Point 27: features as a swipe carousel on phones; dots and "1 of 8" built by v8.js. */
+.v8-dots{display:none}
+@media (max-width:767px){
+  #steps{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;scrollbar-width:none;padding-bottom:4px}
+  #steps::-webkit-scrollbar{display:none}
+  #steps>li{flex:0 0 88%;scroll-snap-align:center;margin-top:0 !important}
+  .v8-dots{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:14px;font-size:13px;font-weight:700;color:#5B6B82}
+  .dark .v8-dots{color:#CBD5E1}
+  .v8-dots button{width:8px;height:8px;border-radius:999px;background:#EADFCB;padding:0}
+  .v8-dots button[aria-current=true]{width:20px;background:#E59B38}
+  .v8-dots span{margin-left:8px}
+}
+
+/* Point 14: the studio's "Recurring | Estimator" tabs; Recurring hides the estimator's own children. */
+.v8-tabs{display:inline-flex;border-radius:999px;background:#F1E8D8;padding:4px;font-size:14px;font-weight:700;margin-bottom:16px}
+.dark .v8-tabs{background:#182230}
+.v8-tabs button{min-height:36px;padding:0 16px;border-radius:999px;color:#5B6B82}
+.dark .v8-tabs button{color:#CBD5E1}
+.v8-tabs button[aria-selected=true]{background:#182230;color:#FBF7EF}
+.dark .v8-tabs button[aria-selected=true]{background:#E59B38;color:#182230}
+[data-v8tab=rec]>:not(.v8-tabs):not(.v8-rec){display:none}
+[data-v8tab=est]>.v8-rec{display:none}
+.v8-rec{display:grid;gap:10px}
+.v8-bill{display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between;border-radius:16px;background:#fff;border:1px solid #EADFCB;padding:12px 14px;font-size:14px}
+.dark .v8-bill{background:#182230;border-color:rgba(255,255,255,.1)}
+.v8-bill b{display:block;color:#182230}
+.dark .v8-bill b{color:#fff}
+.v8-bill small{display:block;font-size:12px;color:#5B6B82}
+.dark .v8-bill small{color:#94A3B8}
+.v8-bill .v8-act{display:flex;align-items:center;gap:8px}
+.v8-paid{padding:3px 10px;border-radius:999px;background:#ECFDF5;color:#047857;font-size:12px;font-weight:800}
+.dark .v8-paid{background:rgba(16,185,129,.2);color:#6EE7B7}
+.v8-mark{min-height:36px;padding:0 14px;border-radius:12px;background:#182230;color:#FBF7EF;font-size:13px;font-weight:700}
+.dark .v8-mark{background:#E59B38;color:#182230}
+.v8-in{width:96px;min-height:36px;border-radius:10px;border:1.5px solid #EADFCB;background:#FBF7EF;padding:0 10px;font:inherit;font-size:14px;color:#182230}
+.dark .v8-in{background:#0F1724;border-color:rgba(255,255,255,.2);color:#fff}
+.v8-in:focus{outline:2px solid #E59B38;outline-offset:1px}
+.v8-sum{font-size:13px;font-weight:700;color:#5B6B82}
+.dark .v8-sum{color:#CBD5E1}
+.v8-hint{font-size:12px;font-weight:700;color:#B91C1C;min-height:16px}
+.dark .v8-hint{color:#FCA5A5}
+
+/* Point 6: the privacy card's four lines from the locked policy. */
+.v8-pp{margin-top:10px;display:grid;gap:8px;font-size:15px;line-height:1.5;color:#5B6B82}
+.dark .v8-pp{color:#CBD5E1}
+.v8-pp li{padding-left:18px;position:relative}
+.v8-pp li::before{content:"";position:absolute;left:2px;top:.6em;width:7px;height:7px;border-radius:2px;background:#E59B38}
+
+/* Point 16, 25: the whole story on wide screens; steps 2 and 3 behind a button on phones. */
+.v8-read{display:none}
+@media (max-width:767px){
+  #story:not(.v8-open) .v8-long{display:none}
+  .v8-read{display:inline-flex;align-items:center;min-height:44px;margin-top:12px;padding:0 18px;border-radius:999px;border:1px solid #EADFCB;font-size:14px;font-weight:700;color:#182230;background:#fff}
+  .dark .v8-read{background:#182230;color:#fff;border-color:rgba(255,255,255,.15)}
+  #story.v8-open .v8-read{display:none}
+}
+
+/* Point 19, 25: small pictures on the Set up cards. The Moving card's picture is static (P2S9-3i, .v8-move below). */
+.v8-vis{margin-top:14px;height:40px;display:flex;align-items:center;gap:8px}
+/* P2S9-3i point 5: the budget picture is a bar with a marker at 80 % (the alert point) and Spent | Budget under it. */
+.v8-budw{margin-top:18px}
+.v8-bud{position:relative;height:10px;border-radius:999px;background:#F1E8D8}
+.dark .v8-bud{background:rgba(255,255,255,.1)}
+.v8-bud i{display:block;width:41%;height:100%;background:#E59B38;border-radius:999px}
+.v8-bud s{position:absolute;left:80%;top:-5px;width:2px;height:20px;border-radius:1px;background:#182230}
+.dark .v8-bud s{background:#CBD5E1}
+.v8-budl{margin-top:8px;display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:#5B6B82}
+.v8-budl b{color:#182230}
+.dark .v8-budl{color:#94A3B8}
+.dark .v8-budl b{color:#fff}
+.v8-pill{padding:6px 12px;border-radius:999px;background:#FDF1DC;border:1px solid #EADFCB;font-size:12px;font-weight:700;color:#182230}
+.dark .v8-pill{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.15);color:#fff}
+.v8-billc{display:flex;align-items:center;gap:8px;padding:6px 12px;border-radius:10px;border:1px dashed #EADFCB;font-size:12px;font-weight:700;color:#182230}
+.dark .v8-billc{color:#fff;border-color:rgba(255,255,255,.2)}
+.v8-billc b{color:#047857}
+.dark .v8-billc b{color:#6EE7B7}
+/* P2S9-3i points 6 and 14: a static copy in progress, the same in every browser: old phone with three files,
+   one file on the dashed arrow, new phone with two files so far. No animation. */
+.v8-move{margin-top:14px;display:flex;align-items:center;gap:12px;max-width:260px;height:68px}
+.v8-ph{flex:none;width:40px;height:64px;border-radius:9px;border:2.5px solid #182230;background:#FBF7EF;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.dark .v8-ph{border-color:#CBD5E1;background:#0F1724}
+.v8-mf{display:block;width:18px;height:12px;border-radius:2px 5px 2px 2px;background:#E59B38}
+.v8-way{flex:1;position:relative;border-top:2px dashed #C97A12}
+.v8-way::after{content:'';position:absolute;right:-2px;top:-7px;border-left:9px solid #C97A12;border-top:6px solid transparent;border-bottom:6px solid transparent}
+.v8-way .v8-mf{position:absolute;left:50%;top:-8px;transform:translateX(-50%)}
+.dark .v8-way{border-top-color:#F7C97B}
+.dark .v8-way::after{border-left-color:#F7C97B}
+@media (max-width:767px){#help li,#help .md\:grid-cols-2>div{padding:16px}}
+
+/* Point 21: the FAQs filter box. */
+.v8-filter{margin:0 auto 18px;max-width:480px}
+.v8-filter input{width:100%;min-height:48px;border-radius:16px;border:1.5px solid #EADFCB;background:#fff;padding:0 16px;font:inherit;font-size:15px;color:#182230}
+.dark .v8-filter input{background:#182230;border-color:rgba(255,255,255,.15);color:#fff}
+.v8-filter input:focus{outline:2px solid #E59B38;outline-offset:1px}
+.v8-none{margin-top:10px;text-align:center;font-size:15px;color:#5B6B82}
+.dark .v8-none{color:#CBD5E1}
+.v8-none a{font-weight:700;color:#B5651D;text-decoration:underline}
+.dark .v8-none a{color:#F7C97B}
+
+/* ---------- P2S9-3i: Ronak's review of v8 ---------- */
+/* Point 7: matched words in the FAQs. */
+#faq mark{background:#FDE7C2;color:inherit;border-radius:3px;padding:0 1px}
+.dark #faq mark{background:rgba(229,155,56,.35)}
+/* Points 8 and 9: links inside FAQ answers. */
+.v8-alink{font-weight:700;color:#B5651D;text-decoration:underline}
+.dark .v8-alink{color:#F7C97B}
+/* Point 3: the Recurring total with its Reset button. */
+.v8-sumrow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.v8-reset{min-height:36px;padding:0 12px;border-radius:12px;border:1px solid #EADFCB;background:#fff;font-size:13px;font-weight:700;color:#B5651D}
+.dark .v8-reset{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.15);color:#F7C97B}
+/* Point 4: on laptops the story's heading and quote stay in view while the timeline scrolls past. */
+@media (min-width:1024px){#story .lg\:col-span-5{position:sticky;top:96px;align-self:start}}
+/* Point 10: on phones the Home screen's Quick Add pills sit tighter and the receipt title fits. */
+@media (max-width:1023px){.scr [data-q]{height:32px;padding:0 9px}.scr [data-laser]+div{font-size:10px;letter-spacing:-.02em;white-space:nowrap}}
+/* Point 11: the third currency box sits centred under the first two on phones. */
+@media (max-width:767px){.v7-cur-list{justify-content:center}}
+/* Point 12: on phones the hero buttons are stacked, full width, text centred. */
+@media (max-width:639px){.v8-cta{flex-direction:column;align-items:stretch}.v8-cta>a{justify-content:center}.v8-cta .text-left{text-align:center}}
+
+/* P2S9-3j (5i point 2): the Your turn boxes under each step's Try it, built by v8.js. 44 px touch areas. */
+.v8-yt{margin-top:14px;max-width:32rem;padding:14px;border-radius:18px;border:1.5px dashed #E59B38;background:#fff}
+.dark .v8-yt{background:rgba(255,255,255,.04)}
+.v8-yt>.v8-try-l{float:none;margin:0;display:inline-block}
+.v8-yt-p{margin-top:8px;font-size:13px;line-height:1.45;color:#5B6B82}
+.dark .v8-yt-p{color:#CBD5E1}
+.v8-yt-f{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px}
+.v8-yt-i{flex:1 1 120px;min-width:0;width:auto;min-height:44px}
+.v8-yt-b{min-height:44px;padding:0 16px;border-radius:12px;background:#182230;color:#FBF7EF;font-size:14px;font-weight:700;cursor:pointer}
+.dark .v8-yt-b{background:#E59B38;color:#182230}
+.v8-yt-b:focus-visible{outline:2px solid #E59B38;outline-offset:2px}
+.v8-yt-o{margin-top:8px;min-height:1.4em;font-size:13px;font-weight:700;color:#047857}
+.dark .v8-yt-o{color:#6EE7B7}
+.v8-yt-o.no{color:#B91C1C}
+.dark .v8-yt-o.no{color:#FCA5A5}
+/* P2S9-3l (5k A): on phones Your turn sits below the small phone, so the keyboard does not hide the result.
+   Order: badge, title, points, then the phone, Your turn and Reset. */
+@media (max-width:1023px){#steps .step>article{display:flex;flex-direction:column;align-items:flex-start}#steps .step>article>.lg\:hidden{order:1;align-self:stretch}#steps .step>article>.v8-yt{order:2;align-self:stretch}#steps .step>article>[data-replay]{order:3}}
+/* The App Lock PIN box inside the widget phone's lock screen. */
+.v8-pin{margin-top:16px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.v8-pin .v8-in{width:110px;min-height:44px;text-align:center;letter-spacing:.3em}
+.v8-pin .v8-yt-b{background:#E59B38;color:#182230}
+.v8-pin-m{flex-basis:100%;min-height:1.2em;font-size:12px;color:#FCA5A5}

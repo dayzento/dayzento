@@ -1,0 +1,32 @@
+/* DayZento website: the page's own rules (P2S9-4, v8's head style). Loaded after tw.css, as in v8. */
+body{font-family:'Inter',system-ui,sans-serif;overflow-x:clip}
+.font-ui{font-family:'Plus Jakarta Sans','Inter',sans-serif}
+.num{font-variant-numeric:tabular-nums}
+.hero-bg{background:radial-gradient(55% 60% at 82% 20%,rgba(229,155,56,.16) 0%,rgba(250,246,239,0) 70%),radial-gradient(40% 45% at 10% 85%,rgba(38,52,72,.05) 0%,rgba(250,246,239,0) 70%),#FAF6EF}
+.dark .hero-bg{background:radial-gradient(50% 60% at 80% 22%,rgba(229,155,56,.18) 0%,rgba(20,29,42,0) 70%),radial-gradient(40% 45% at 12% 85%,rgba(201,122,18,.10) 0%,rgba(20,29,42,0) 70%),linear-gradient(165deg,#1B2636 0%,#131C28 100%)}
+/* Phone frame shared by hero and tour */
+.phone{width:min(300px,100%);aspect-ratio:300/610;border-radius:46px;background:#0E1218;padding:10px;box-shadow:0 40px 70px -40px rgba(17,25,36,.65),inset 0 0 0 1.5px #2E3F57}
+.phone.sm{aspect-ratio:300/560}
+.scr{position:relative;height:100%;border-radius:36px;overflow:hidden;background:#FAF6EF;color:#182230;display:flex;flex-direction:column;font-size:13px;line-height:1.4}
+.dark .scr{background:#111924;color:#FAF6EF}
+.sbar{display:flex;justify-content:space-between;padding:12px 22px 2px;font-size:12px;font-weight:700}
+.laser{position:absolute;left:6px;right:6px;height:2px;top:12%;background:linear-gradient(90deg,transparent,#E59B38,#F7C97B,#E59B38,transparent);box-shadow:0 0 12px 2px rgba(229,155,56,.75);opacity:0}
+.laser.go{animation:scan 1.6s ease-in-out 2;opacity:1}
+@keyframes scan{0%,100%{top:12%}50%{top:80%}}
+.caret{animation:blink .9s infinite}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+.rowin{animation:rowin .35s cubic-bezier(.16,1,.3,1)}
+@keyframes rowin{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
+.bar-fill{transition:width .6s cubic-bezier(.16,1,.3,1)}
+.curtain{transition:transform .5s cubic-bezier(.16,1,.3,1)}
+input[type=range].dz{-webkit-appearance:none;appearance:none;height:6px;border-radius:999px;background:#E4DAC8;outline:none}
+.dark input[type=range].dz{background:#2E3F57}
+input[type=range].dz::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#182230;border:3px solid #E59B38;cursor:pointer}
+.dark input[type=range].dz::-webkit-slider-thumb{background:#FAF6EF}
+input[type=range].dz::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#182230;border:3px solid #E59B38;cursor:pointer}
+:focus-visible{outline:3px solid #E59B38;outline-offset:2px;border-radius:10px}
+[role=tabpanel][hidden]{display:none!important}
+@media (min-width:1024px){.step[data-active=true] .badge{background:#E59B38;color:#182230}}
+details>summary{list-style:none;cursor:pointer}details>summary::-webkit-details-marker{display:none}
+details[open] .plus{transform:rotate(45deg)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
