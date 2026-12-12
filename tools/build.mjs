@@ -93,6 +93,67 @@ function legal({ file, md, title, name, desc }) {
   return read(join(SRC, '_legal.html')).replace(/\{\{(\w+)\}\}/g, (_, k) => { if (!(k in vals)) throw new Error(`_legal.html: {{${k}}}`); return vals[k]; });
 }
 
+/* ---------- Content Security Policy (P2S9-4c) ---------- */
+// GitHub Pages sets no headers, so the policy is a <meta> tag, first in <head> after the charset so it covers
+// every block after it. Only this site's own files may load; the few inline blocks (the dark-mode script,
+// offline's and 404's style, offline's script) are allowed by their sha256 hash, worked out here from the
+// final page, so editing one needs no hand-kept hash. JSON-LD is data, never run, so it needs no hash.
+// Not settable in a meta tag (browsers ignore it there): frame-ancestors. Scripts may still set element.style
+// properties (CSSOM); only style="" in markup is blocked, and the checks below refuse any.
+const sha = s => `'sha256-${createHash('sha256').update(s, 'utf8').digest('base64')}'`;
+/** The page with its CSP meta tag added after <meta charset>. */
+function withCsp(f, html) {
+  if (/http-equiv="Content-Security-Policy"/i.test(html)) throw new Error(`${f}: has its own CSP; the build writes it`);
+  const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
+    .filter(m => !/\ssrc=/.test(m[1]) && !/type="application\/ld\+json"/.test(m[1])).map(m => sha(m[2]));
+  const styles = [...html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m => sha(m[1]));
+  const csp = ["default-src 'self'", `script-src 'self'${scripts.map(h => ' ' + h).join('')}`,
+    `style-src 'self'${styles.map(h => ' ' + h).join('')}`, "img-src 'self'", "font-src 'self'",
+    "object-src 'none'", "base-uri 'none'", "form-action 'none'"].join('; ');
+  const at = html.search(/<meta charset="UTF-8" \/>\r?\n/);
+  if (at < 0) throw new Error(`${f}: no <meta charset="UTF-8" /> to put the CSP after`);
+  const line = html.slice(at).match(/^.*\r?\n/)[0], indent = html.slice(html.lastIndexOf('\n', at) + 1, at);
+  return html.slice(0, at) + line + `${indent}<meta http-equiv="Content-Security-Policy" content="${csp}" />\n` + html.slice(at + line.length);
+}
+
+/* ---------- tw.css pruning (P2S9-4c) ---------- */
+// src/css/tw.css is the mockup's Tailwind output, made for every mockup version. The build keeps only the rules
+// a page can use: a rule stays if one of its selectors needs only classes found in the built pages and scripts
+// (every word in them counts, so a class a script adds stays too); rules with no class selector always stay.
+const unescapeCss = s => s.replace(/\\([0-9a-f]{1,6}) ?/gi, (_, h) => String.fromCodePoint(parseInt(h, 16))).replace(/\\(.)/g, '$1');
+/** The classes a selector needs, leaving out those inside :not(), which need the class to be absent. */
+const classesOf = sel => [...sel.replace(/:not\([^)]*\)/g, '').matchAll(/\.((?:\\.|[A-Za-z0-9_-])+)/g)].map(m => unescapeCss(m[1]));
+/** Splits CSS into top-level pieces: [prelude, body] for blocks. Braces inside quotes are skipped. */
+function cssBlocks(css) {
+  const out = []; let i = 0;
+  while (i < css.length) {
+    const open = css.indexOf('{', i);
+    if (open < 0) { if (css.slice(i).trim()) throw new Error('tw.css: text after the last rule'); break; }
+    let depth = 1, j = open + 1, q = null;
+    for (; j < css.length && depth; j++) {
+      const c = css[j];
+      if (q) { if (c === '\\') j++; else if (c === q) q = null; }
+      else if (c === '"' || c === "'") q = c;
+      else if (c === '{') depth++; else if (c === '}') depth--;
+    }
+    if (depth) throw new Error('tw.css: unclosed block');
+    out.push([css.slice(i, open).trim(), css.slice(open + 1, j - 1)]); i = j;
+  }
+  return out;
+}
+/** tw.css with the rules no page uses taken out. */
+function pruneCss(css, used) {
+  return cssBlocks(css).map(([pre, body]) => {
+    if (pre.startsWith('@media') || pre.startsWith('@supports')) { const inner = pruneCss(body, used); return inner ? `${pre}{${inner}}` : ''; }
+    if (pre.startsWith('@')) return `${pre}{${body}}`; // @keyframes, @font-face and the like: kept whole
+    const keep = pre.split(',').some(s => classesOf(s).every(c => used.has(c)));
+    return keep ? `${pre}{${body}}` : '';
+  }).join('');
+}
+/** Every class a selector anywhere in the CSS defines. */
+const definedIn = css => new Set(cssBlocks(css).flatMap(([pre, body]) => pre.startsWith('@media') || pre.startsWith('@supports')
+  ? [...definedIn(body)] : pre.startsWith('@') ? [] : pre.split(',').flatMap(classesOf)));
+
 /* ---------- build ---------- */
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
@@ -122,9 +183,24 @@ for (let [f, html] of pages) {
     (id.startsWith('[') ? js.includes(id) : js.includes(`'${id}'`) || js.includes(`"${id}"`) || js.includes(`#${id}`)));
   const unguarded = used.filter(id => !GUARDED.has(id));
   if (unguarded.length) throw new Error(`${f}: scripts use removed ids ${unguarded.join(', ')}; read them, then add to GUARDED`);
-  writeFileSync(join(OUT, f), out);
+  writeFileSync(join(OUT, f), withCsp(f, out));
 }
 for (const f of ['CNAME', '.nojekyll']) copyFileSync(join(ROOT, f), join(OUT, f));
+
+// tw.css: only the rules the built pages and scripts use (P2S9-4c).
+{
+  const texts = walk(OUT).filter(f => /\.(html|js)$/.test(f)).map(f => read(join(OUT, f))).join('\n');
+  const used = new Set();
+  for (const w of texts.split(/[^A-Za-z0-9_:/.%[\]-]+/)) if (w) { used.add(w); used.add(w.replace(/^[.:]+|[.:]+$/g, '')); }
+  const full = read(join(SRC, 'css', 'tw.css')), pruned = pruneCss(full, used);
+  // Check: every class written in a class="" attribute of a built page that the full tw.css defines is still defined.
+  const kept = definedIn(pruned), had = definedIn(full);
+  const attr = new Set(walk(OUT).filter(f => f.endsWith('.html')).flatMap(f => [...read(join(OUT, f)).matchAll(/\sclass="([^"]*)"/g)].flatMap(m => m[1].split(/\s+/))));
+  const lost = [...attr].filter(c => had.has(c) && !kept.has(c));
+  if (lost.length) throw new Error(`tw.css pruning lost classes in use: ${lost.join(' ')}`);
+  writeFileSync(join(OUT, 'css', 'tw.css'), pruned);
+  console.log(`tw.css: ${full.length} to ${pruned.length} bytes, ${had.size} to ${kept.size} classes`);
+}
 
 /* ---------- search engines and the offline cache (P2S9-4b) ---------- */
 // Point 23 of the mockup: the public pages, at the same addresses as their canonical links.
