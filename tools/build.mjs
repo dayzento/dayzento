@@ -64,9 +64,15 @@ const LEGAL = [
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 /** The mockup's buildPrivacy() converter: headings, paragraphs, bullets, bold, links; [placeholders] marked. */
 function mdToHtml(md) {
+  const A = 'class="font-semibold text-amber-ink dark:text-amber-glow underline"';
+  // Plain web addresses and email addresses become links first (P2S9-7), so the locked text needs no markup.
+  // A trailing full stop, comma or bracket is not part of the address. Addresses already inside a [text](url)
+  // link are skipped (they follow "[", "(" or "mailto:"). Web links carry rel="noopener".
   const inline = t => esc(t)
+    .replace(/(?<![\[(:\w@/.>-])https?:\/\/[^\s<>()]*[^\s<>().,;:!?]/g, u => `<a ${A} href="${u}" rel="noopener">${u}</a>`)
+    .replace(/(?<![\[(:\w@/.>-])[A-Za-z0-9._+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+/g, e => `<a ${A} href="mailto:${e}">${e}</a>`)
     .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-    .replace(/\[([^\]]+)\]\(((?:https?|mailto):[^)]+)\)/g, '<a class="font-semibold text-amber-ink dark:text-amber-glow underline" href="$2">$1</a>')
+    .replace(/\[([^\]]+)\]\(((?:https?|mailto):[^)]+)\)/g, (_, text, url) => `<a ${A} href="${url}"${url.startsWith('http') ? ' rel="noopener"' : ''}>${text}</a>`)
     .replace(/\[(Developer name|Effective date|Country)\]/g, '<mark>[$1]</mark>')
     .replace(/`([^`]+)`/g, '$1');
   const out = []; let list = null;
