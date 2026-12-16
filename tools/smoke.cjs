@@ -1,5 +1,5 @@
 // jsdom smoke test of the built DayZento site (P2S9-4b; rewritten from P2S9-4's "Checked" line).
-// Usage: node smoke.cjs <docs folder> <test|live>
+// Usage: node smoke.cjs <docs folder> <soon|test|live>
 const { JSDOM, VirtualConsole } = require('C:/Users/gandh/AppData/Local/Temp/claude/s/458035851698/scratchpad/domtest/node_modules/jsdom');
 const fs = require('fs'), path = require('path');
 const [DOCS, STATE] = process.argv.slice(2);
@@ -35,8 +35,15 @@ for (const width of [1280, 390]) {
   const { w, d, errors } = load('index.html', width);
   ok(!errors.length, `${tag} index: script errors ${errors.join(' | ')}`);
   ok(d.documentElement.classList.contains('st-' + STATE), `${tag} index: no st-${STATE}`);
-  const other = STATE === 'test' ? 'live' : 'test';
-  ok(!d.querySelector(`[data-${other}]`), `${tag} index: data-${other} left`);
+  for (const other of ['soon', 'test', 'live'].filter(s => s !== STATE)) ok(!d.querySelector(`[data-${other}]`), `${tag} index: data-${other} left`);
+  // Every in-page link has its target (the soon page has no #join or #get to go to).
+  for (const a of d.querySelectorAll('a[href^="#"]')) ok(d.getElementById(a.getAttribute('href').slice(1)), `${tag} index: link to missing ${a.getAttribute('href')}`);
+  if (STATE === 'soon') ok(!d.getElementById('join') && !d.getElementById('get') && !d.querySelector('a[href*="play.google.com"]'), `${tag} index: a join, get or Google Play link in the soon state`);
+  if (d.documentElement.classList.contains('no-widget')) {
+    const vis = d.body.cloneNode(true); vis.querySelectorAll('script').forEach(s => s.remove());
+    ok(!/widget/i.test(vis.textContent), `${tag} index: the widget is named but the app has none`);
+  }
+  ok(/Check your Spam folder/.test(d.getElementById('faq').textContent), `${tag} index: no Spam folder line in the FAQs`);
   ok(d.querySelector(`[data-${STATE}]`), `${tag} index: no data-${STATE} lines`);
   ok(d.querySelector('.v8-filter') && d.querySelectorAll('summary span').length > 0, `${tag} index: v8.js did not run (no summary spans)`);
   const dark = d.documentElement.classList.contains('dark');

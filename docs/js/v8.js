@@ -266,6 +266,8 @@
       todo: { hint: 'Add to the Supermarket run list, then tick it off in the phone.', rows: [{ boxes: [{ ph: 'Milk 2 L', label: 'A to-do item' }], btns: [['Add', 'add']] }] },
       widget: { hint: 'Add from the widget, or set a PIN and lock the app.', rows: [{ boxes: [{ ph: '₹ 50', label: 'Amount to add from the widget', n: 1 }], btns: [['+ Add', 'add']] }, { boxes: [{ ph: '4-digit PIN', label: 'A 4-digit PIN for App Lock', pin: 1 }], btns: [['🔒 Lock', 'lock']] }] }
     };
+    // No Home widget in the app yet (see site.js, html.no-widget): only the App Lock row is left.
+    if (document.documentElement.classList.contains('no-widget')) SPEC.widget = { hint: 'Set a PIN and lock the app.', rows: SPEC.widget.rows.slice(1) };
 
     $$('#steps .step').forEach(s => {
       const k = s.dataset.step, spec = SPEC[k], reset = s.querySelector('[data-replay]');

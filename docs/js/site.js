@@ -225,6 +225,24 @@
     ['todo', 'f-todo', '07 · Daily Lists', 'Categorized to-do lists', 'Separate lists for supermarket runs and home errands, with search, tick-off and one-tap cleanup of done items.', '<b>Supermarket run</b> for oil, dal and soap; <b>Home errands</b> for the gas cylinder and electrician.'],
     ['widget', 'f-widget', '08 · Privacy &amp; Control', 'Home widget, app lock &amp; backups', 'Tap today\'s spend on the widget to open Today\'s summary, or + to add straight away. Lock the app before handing over your phone. Back up to a local file or Excel whenever you like.', 'Tap <b>+ Add</b> on the widget to jump into Add Expense, or turn on App Lock before lending your phone.']
   ];
+  /* Until the app has its Home widget (html.no-widget, set by WIDGET in tools/build.mjs), step 8 is app lock and
+     backups only. It keeps the key and id "widget", so links and the Your turn box still find it. */
+  if (root.classList.contains('no-widget')) {
+    PTS.widget = PTS.widget.slice(1);
+    STEPS[7] = ['widget', 'f-widget', '08 · Privacy &amp; Control', 'App lock &amp; backups', 'Lock the app before handing over your phone. Back up to a local file or Excel whenever you like.', 'Turn on App Lock before lending your phone, and export a backup before you change phones.'];
+    const full = SCREENS.widget.html;
+    SCREENS.widget.html = () => {
+      const t = document.createElement('template'); t.innerHTML = full();
+      t.content.querySelector('[data-amt]').closest('.rounded-3xl').innerHTML = `<b class="block font-ui font-extrabold">Backup and data</b>
+        <div class="flex gap-2 mt-3"><button type="button" data-bk="Backup saved to a file you choose ✓" class="flex-1 h-10 rounded-xl bg-ink-deep text-cream text-xs font-bold">Export backup</button><button type="button" data-bk="Excel file saved ✓" class="flex-1 h-10 rounded-xl border border-cream-border text-xs font-bold">Export to Excel</button></div>
+        <div data-hint class="mt-2 text-xs font-semibold text-ink-muted" aria-live="polite">Your data stays yours</div>`;
+      return t.innerHTML;
+    };
+    SCREENS.widget.bind = el => { const h = el.querySelector('[data-hint]'), c = el.querySelector('[data-curtain]');
+      el.querySelectorAll('[data-bk]').forEach(b => b.addEventListener('click', () => { h.textContent = b.dataset.bk; }));
+      el.querySelector('[data-lock]').addEventListener('click', () => c.classList.remove('-translate-y-full'));
+      el.querySelector('[data-unlock]').addEventListener('click', () => c.classList.add('-translate-y-full')); };
+  }
   $('steps').innerHTML = STEPS.map(s => `
     <li id="${s[1]}" data-step="${s[0]}" class="step scroll-mt-24 lg:min-h-[78vh] lg:flex lg:items-center">
       <article class="w-full rounded-[28px] bg-white dark:bg-ink-deep border border-cream-border dark:border-white/10 p-6 sm:p-7 lg:border-transparent lg:bg-transparent lg:dark:bg-transparent lg:p-0 transition-colors">

@@ -15,11 +15,14 @@ The DayZento website. The locked design is website v8 (decisions in the app repo
 ## Build
 
 ```
+node tools/build.mjs --state soon    before the closed test: "Coming soon", nothing to tap
 node tools/build.mjs --state test    closed test: "Join the test" (default)
 node tools/build.mjs --state live    on Google Play: "Get the app"
 ```
 
-The build removes the other launch state from the page and fails on a missing file, a script that needs a removed element, "ad-free" without "in v1.0", or Bank SMS named.
+Add `--deploy` before a push to `main`: it refuses while a placeholder is left. The Home widget is hidden until app version 1.0.1; then set `WIDGET = true` in `tools/build.mjs`.
+
+The build removes the other launch states from the page and fails on a missing file, a script that needs a removed element, "ad-free" without "in v1.0", or Bank SMS named.
 
 ## Going live
 

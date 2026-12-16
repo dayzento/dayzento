@@ -1,9 +1,10 @@
-// DayZento website build (P2S9-4, 13 Dec 2026). Run: node tools/build.mjs [--state test|live] [--deploy]
+// DayZento website build (P2S9-4, 13 Dec 2026). Run: node tools/build.mjs [--state soon|test|live] [--deploy]
 //   --deploy  also refuse (exit 1) while a placeholder remains: see "deploy check" at the end (P2S9-4c)
 // Writes the site from src/ to docs/, which GitHub Pages serves once Ronak says go (main, folder /docs).
+//   --state soon  before the closed test: "Coming soon" lines, no join section, nothing to tap (P2S9-6)
 //   --state test  closed test: "Join the test" lines stay (default)
 //   --state live  on Google Play: "Get the app" lines stay
-// The other state's elements (data-live or data-test) are removed from the page, not only hidden,
+// The other states' elements (data-soon, data-test, data-live) are removed from the page, not only hidden,
 // so visitors and search engines see one launch state. Plan: docs/review/2026-12-12_p2s9_4.md in the app repo.
 import { readFileSync, writeFileSync, mkdirSync, rmSync, readdirSync, statSync, copyFileSync, existsSync } from 'node:fs';
 import { join, dirname, relative } from 'node:path';
@@ -15,8 +16,12 @@ const SRC = join(ROOT, 'src'), OUT = join(ROOT, 'docs');
 const read = p => readFileSync(p, 'utf8');
 const arg = process.argv.indexOf('--state');
 const STATE = arg > 0 ? process.argv[arg + 1] : 'test';
-if (!['test', 'live'].includes(STATE)) throw new Error(`--state must be test or live, not ${STATE}`);
-const OTHER = STATE === 'test' ? 'live' : 'test';
+const STATES = ['soon', 'test', 'live'];
+if (!STATES.includes(STATE)) throw new Error(`--state must be soon, test or live, not ${STATE}`);
+// The Home widget is not in DayZento 1.0.0 (decisions.md, "Closed test versions revised"). Set true when 1.0.1
+// is out: data-widget lines then stay, data-nowidget lines go, and the scripts show the widget phone again.
+const WIDGET = false;
+const DROP = [...STATES.filter(s => s !== STATE), WIDGET ? 'nowidget' : 'widget'];
 // Ids inside a launch-state block that the scripts look up with a null guard (checked by reading the script).
 // site.js "Google Play links, platform notes, rating, QR" (guarded in P2S9-4; querySelectorAll needs no guard).
 const GUARDED = new Set(['qr', '[data-play', '[data-rating', '[data-rating-get', '[data-platform-note', '[data-ios-note', '[data-qr-card']);
@@ -42,7 +47,7 @@ function removeState(html, state) {
     }
     const piece = html.slice(start, end);
     for (const i of piece.matchAll(/\sid="([^"]+)"/g)) ids.push(i[1]);
-    for (const a of piece.matchAll(/\s(data-[a-z0-9-]+)/g)) if (!/^data-(live|test)$/.test(a[1])) ids.push(`[${a[1]}`);
+    for (const a of piece.matchAll(/\s(data-[a-z0-9-]+)/g)) if (!/^data-(soon|live|test|widget|nowidget)$/.test(a[1])) ids.push(`[${a[1]}`);
     html = html.slice(0, start) + html.slice(end).replace(/^[ \t]*\r?\n/, '');
   }
   return [html, ids];
@@ -171,10 +176,14 @@ for (const l of LEGAL) {
 }
 for (let [f, html] of pages) {
   // The launch state is one class on <html>; site.css hides the other state's lines as a second guard.
-  html = html.replace(/<html lang="en"( class="([^"]*)")?>/, (_, __, c) => `<html lang="en" class="${c ? c + ' ' : ''}st-${STATE}">`);
+  html = html.replace(/<html lang="en"( class="([^"]*)")?>/, (_, __, c) => `<html lang="en" class="${c ? c + ' ' : ''}st-${STATE}${WIDGET ? '' : ' no-widget'}">`);
   if (!html.includes(`st-${STATE}`)) throw new Error(`${f}: no <html lang="en"> to mark`);
-  const [out, gone] = removeState(html, OTHER);
-  if (out.includes(`data-${OTHER}`)) throw new Error(`${f}: data-${OTHER} left`);
+  let out = html; const gone = [];
+  for (const s of DROP) {
+    const [kept, ids] = removeState(out, s);
+    out = kept; gone.push(...ids);
+    if (new RegExp(`\\sdata-${s}\\b`).test(out)) throw new Error(`${f}: data-${s} left`);
+  }
   // A script that needs a removed element would stop at its first null: every removed id must be
   // unused by the scripts, or looked up with a null guard (listed in GUARDED after a read).
   const js = walk(join(SRC, 'js')).map(j => read(join(SRC, 'js', j))).join('\n');
@@ -234,12 +243,9 @@ for (const f of walk(OUT).filter(f => f.endsWith('.html'))) {
   }
 }
 // Public text rules (decisions.md "Website mix v8 and v1.0" 1; P2S7-2: no Bank SMS at 1.0.0; founder_story.md).
-// One exception, waiting for Ronak (P2S9-4b): the locked privacy policy's section 11 names Bank SMS as
-// "not part of this version"; it is allowed on privacy.html only, word for word, until he decides.
-const POLICY_SMS = 'Bank SMS, for example, is not part of this version; if it is added later, this policy will say so first.';
+// No exceptions: Ronak took the Bank SMS sentence out of the privacy policy on 16 Dec 2026 (P2S9-6).
 for (const f of walk(OUT).filter(f => /\.(html|js)$/.test(f))) {
-  let t = read(join(OUT, f));
-  if (f === 'privacy.html') t = t.split(POLICY_SMS).join('');
+  const t = read(join(OUT, f));
   // No style="" in a page or a script's markup (P2S9-4b): the CSP allows no inline styles; use a class in page.css.
   // qrcode.js is the library as shipped: only its table and img output (unused) write style; createSvgTag does not.
   if (f !== 'js/qrcode.js' && /\sstyle="/.test(t)) throw new Error(`${f}: an inline style="" attribute; move it to a class`);
@@ -251,17 +257,14 @@ console.log(`built docs/ (state ${STATE}): ${walk(OUT).length} files`);
 /* ---------- deploy check (P2S9-4c) ---------- */
 // node tools/build.mjs --state test|live --deploy refuses to finish while anything below is still a placeholder,
 // so a half-ready site cannot be pushed to main by mistake. Without --deploy the same list is printed as a note.
-// Set SMS_DECISION_PENDING to false once Ronak decides the policy's Bank SMS sentence (open_questions.md,
-// "Website test site"; kept open until before the final live app build).
-const SMS_DECISION_PENDING = true;
 const blockers = [];
 for (const f of ['privacy.html', 'terms.html']) {
   for (const m of read(join(OUT, f)).matchAll(/\[(Developer name|Effective date|Country)\]/g)) blockers.push(`${f}: placeholder [${m[1]}]`);
 }
 for (const m of read(join(OUT, 'index.html')).matchAll(/class="soon">([^<]*)</g)) blockers.push(`index.html: placeholder "${m[1]}"`);
-if (/APP_ID_PENDING/.test(read(join(OUT, 'js', 'site.js')))) blockers.push('js/site.js: the app ID in PLAY_URL is not confirmed (APP_ID_PENDING marker)');
+// PLAY_URL is used only by the live state's links and QR code; the soon page has no Google Play link at all.
+if (STATE !== 'soon' && /APP_ID_PENDING/.test(read(join(OUT, 'js', 'site.js')))) blockers.push('js/site.js: the app ID in PLAY_URL is not confirmed (APP_ID_PENDING marker)');
 if (/Status: \*\*not locked/.test(read(join(RELEASE, 'terms.md')))) blockers.push('terms.md: not locked by Ronak');
-if (SMS_DECISION_PENDING) blockers.push('privacy.html: the Bank SMS sentence in section 11 waits for Ronak (SMS_DECISION_PENDING)');
 if (process.argv.includes('--deploy')) {
   if (blockers.length) { console.error(`NOT READY TO DEPLOY (${blockers.length}):\n  ${blockers.join('\n  ')}`); process.exit(1); }
   console.log('deploy check passed');

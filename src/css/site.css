@@ -1,8 +1,9 @@
 /* DayZento website: rules outside the compiled Tailwind (P2S9-4, from mockup v8). Loaded before v8.css and tw.css. */
 
-/* Launch state (point 6, record 2): one switch, LAUNCH_STATE, sets html.st-test (closed test) or
-   html.st-live (on Google Play). Every state line carries data-test or data-live; the other is hidden. */
-html.st-test [data-live], html.st-live [data-test]{display:none !important}
+/* Launch state (point 6, record 2; soon added in P2S9-6): tools/build.mjs --state sets html.st-soon (before the
+   test), html.st-test (closed test) or html.st-live (on Google Play). Every state line carries data-soon, data-test
+   or data-live; the build removes the others, and this hides them as a second guard. */
+html.st-soon [data-test], html.st-soon [data-live], html.st-test [data-soon], html.st-test [data-live], html.st-live [data-soon], html.st-live [data-test]{display:none !important}
 
 /* Join the closed test: the three steps (Google Group, Play test link, feedback email). */
 .join-steps{counter-reset:js}
