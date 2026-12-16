@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" class="st-soon no-widget">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Offline Game — DayZento</title>
+  <meta name="description" content="Catch household entries and dodge late fees and impulse buys. Works with zero internet, like DayZento." />
+  <link rel="canonical" href="https://dayzento.com/play" />
+  <meta name="theme-color" content="#111924" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="DayZento" />
+  <meta property="og:title" content="DayZento Offline Game" />
+  <meta property="og:description" content="Catch household entries and dodge late fees and impulse buys. Works with zero internet, like DayZento." />
+  <meta property="og:url" content="https://dayzento.com/play" />
+  <meta property="og:image" content="https://dayzento.com/img/og.png" />
+  <meta property="og:image:width" content="1024" />
+  <meta property="og:image:height" content="500" />
+  <meta property="og:image:alt" content="DayZento: Your home, all in one app." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="img/favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png" />
+  <link rel="stylesheet" href="fonts/fonts.css" />
+  <link rel="stylesheet" href="css/site.css" />
+  <link rel="stylesheet" href="css/tw.css" />
+  <link rel="stylesheet" href="css/play.css" />
+</head>
+<body class="bg-ink-midnight text-cream antialiased min-h-screen">
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+      <a href="index.html" class="inline-flex items-center gap-2 h-11 px-4 rounded-full bg-white/10 border border-white/15 text-sm font-bold hover:border-amber-warm">← Back to DayZento</a>
+      <span id="netPill" class="px-3 py-1.5 rounded-full bg-white/10 text-amber-glow text-[13px] font-bold">✈️ Zero internet required</span>
+    </div>
+    <div class="rounded-[32px] bg-ink-deep border border-ink-soft p-5 sm:p-8">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-5">
+        <div>
+          <p id="offNote" class="hidden mb-2 text-sm font-semibold text-amber-glow">You're offline. DayZento's website still opened, and so does the app.</p>
+          <h1 class="font-ui text-2xl sm:text-3xl font-extrabold text-white">Catch household entries. Dodge late fees &amp; impulse buys.</h1>
+        </div>
+        <div class="flex gap-2.5" aria-live="polite">
+          <div class="px-3.5 py-2 rounded-2xl bg-white/10 text-center min-w-[72px]"><div class="text-xs font-bold text-slate-300">Score</div><div id="score" class="num text-lg font-extrabold text-amber-warm">0</div></div>
+          <div class="px-3.5 py-2 rounded-2xl bg-white/10 text-center min-w-[72px]"><div class="text-xs font-bold text-slate-300">Best</div><div id="best" class="num text-lg font-extrabold text-white">0</div></div>
+          <div class="px-3.5 py-2 rounded-2xl bg-white/10 text-center min-w-[72px]"><div class="text-xs font-bold text-slate-300">Lives</div><div id="lives" class="text-base font-extrabold">❤️❤️❤️</div></div>
+        </div>
+      </div>
+      <div class="relative rounded-2xl bg-ink-midnight border border-white/15 overflow-hidden">
+        <canvas id="cv" class="w-full h-[380px] block touch-none" aria-label="Game area"></canvas>
+        <div id="ov" class="absolute inset-0 bg-ink-midnight/85 backdrop-blur-sm flex flex-col items-center justify-center p-6 text-center">
+          <div class="text-4xl mb-2" aria-hidden="true">✈️</div>
+          <div id="ovT" class="font-ui text-2xl font-extrabold text-white">Offline mode unlocked</div>
+          <p id="ovS" class="text-sm text-slate-300 mt-2 max-w-md">Move the DayZento phone with your finger, mouse or ← → keys. Catch 🥛 Milk, ⚡ Bills, 🧾 Scans and 🎁 Gifts (+10). Dodge ⏰ Late fees and 🛍️ Impulse buys.</p>
+          <button id="go" type="button" class="mt-5 h-12 px-6 rounded-2xl bg-amber-warm text-ink-deep font-extrabold text-sm hover:bg-amber-glow">Start game →</button>
+        </div>
+      </div>
+      <div class="mt-4 flex items-center justify-between gap-3">
+        <div class="flex gap-2">
+          <button id="lb" type="button" class="h-12 px-5 rounded-xl bg-white/10 border border-white/15 font-bold text-sm select-none active:bg-amber-warm active:text-ink-deep" aria-label="Move left">◀ Left</button>
+          <button id="rb" type="button" class="h-12 px-5 rounded-xl bg-white/10 border border-white/15 font-bold text-sm select-none active:bg-amber-warm active:text-ink-deep" aria-label="Move right">Right ▶</button>
+        </div>
+        <span class="text-[13px] text-slate-400 hidden sm:inline">Tip: drag on the game, or use ← →</span>
+      </div>
+    </div>
+  </main>
+  <script src="js/play.js"></script>
+</body>
+</html>

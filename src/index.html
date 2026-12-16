@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DayZento Daily Expense Manager · Track today. Shape tomorrow.</title>
+  <meta name="description" content="DayZento is a daily expense manager for Android, offline-first. No login, no bank linking, unlimited entries, ad-free in v1.0." />
+  <link rel="canonical" href="https://dayzento.com/" />
+  <meta name="theme-color" content="#182230" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="DayZento" />
+  <meta property="og:title" content="DayZento Daily Expense Manager" />
+  <meta property="og:description" content="Your everyday expense & household tracker, without the clutter. No login, no bank linking, unlimited entries." />
+  <meta property="og:url" content="https://dayzento.com/" />
+  <meta property="og:image" content="https://dayzento.com/img/og.png" />
+  <meta property="og:image:width" content="1024" />
+  <meta property="og:image:height" content="500" />
+  <meta property="og:image:alt" content="DayZento: Your home, all in one app." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="img/favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"DayZento","operatingSystem":"ANDROID","applicationCategory":"FinanceApplication","description":"Daily expense manager for Android, offline-first. No login, no bank linking, unlimited entries, ad-free in v1.0.","image":"https://dayzento.com/img/og.png","url":"https://dayzento.com/","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}}</script>
+  <link rel="stylesheet" href="fonts/fonts.css" />
+  <link rel="stylesheet" href="css/site.css" />
+  <link rel="stylesheet" href="css/v8.css" />
+  <!-- Theme before first paint: saved choice, else the phone/computer setting -->
+  <script>(function(){try{var s=localStorage.getItem('dz_site_theme');var d=s?s==='dark':matchMedia('(prefers-color-scheme: dark)').matches;if(d)document.documentElement.classList.add('dark')}catch(e){}})();</script>
+  <link rel="stylesheet" href="css/tw.css" />
+  <link rel="stylesheet" href="css/page.css" />
+</head>
+<body class="bg-cream text-ink dark:bg-ink-midnight dark:text-cream antialiased selection:bg-amber-light selection:text-ink-deep">
+
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 bg-white text-ink-deep px-4 py-2 rounded-xl">Skip to content</a>
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-40 bg-cream/90 dark:bg-ink-deep/90 backdrop-blur-md border-b border-cream-border dark:border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="#top" class="flex items-center gap-2.5 shrink-0" aria-label="DayZento home">
+        <svg class="w-8 h-8 shrink-0" viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#1E293B"/><circle cx="44.5" cy="20.5" r="8.5" fill="#E59B38"/><path d="M15.5 17H31C41.5 17 49 23.8 49 32.5C49 41.2 41.5 48 31 48H15.5V17Z" fill="#FAF6EF"/><path d="M23.5 24.5H37.2V28.3L28.8 38.2H37.5V42.3H23.2V38.5L31.6 28.6H23.5V24.5Z" fill="#1E293B"/></svg>
+        <span class="font-ui text-lg font-extrabold tracking-tight text-ink-deep dark:text-white">Day<span class="text-amber-honey dark:text-amber-warm">Z</span>ento</span>
+      </a>
+      <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-ink-muted dark:text-slate-300" aria-label="Sections">
+        <a href="#compare" class="hover:text-ink-deep dark:hover:text-white">Before &amp; After</a>
+        <a href="#features" class="hover:text-ink-deep dark:hover:text-white">Features</a>
+        <a href="#story" class="hover:text-ink-deep dark:hover:text-white">Our Story</a>
+        <a href="#privacy" class="hover:text-ink-deep dark:hover:text-white">Privacy</a>
+        <a href="#faq" class="hover:text-ink-deep dark:hover:text-white">FAQs</a>
+        <a href="play.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-light dark:bg-white/10 border border-amber-warm/40 text-amber-ink dark:text-amber-glow hover:bg-amber-warm/20 text-[13px] font-bold">✈️ Offline Game</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <button id="themeBtn" type="button" aria-label="Switch to dark theme" class="inline-flex items-center justify-center gap-1.5 h-10 min-w-10 px-3 rounded-full bg-white dark:bg-ink border border-cream-border dark:border-white/15 text-[13px] font-bold text-ink dark:text-cream hover:border-amber-warm">
+          <span id="themeIcon" aria-hidden="true">🌙</span><span id="themeLabel" class="hidden sm:inline">Dark</span>
+        </button>
+        <a data-live href="#get" class="h-10 px-4 inline-flex items-center whitespace-nowrap rounded-full bg-ink-deep dark:bg-amber-warm text-cream dark:text-ink-deep text-[13px] font-bold hover:opacity-95"><span class="sm:hidden">Get app</span><span class="hidden sm:inline">Get the app</span></a>
+        <span data-soon class="h-10 px-4 hidden sm:flex items-center whitespace-nowrap rounded-full bg-cream-warm dark:bg-white/10 border border-cream-border dark:border-white/15 text-ink dark:text-amber-glow text-[13px] font-bold">Coming soon</span>
+        <a data-test href="#join" class="h-10 px-4 inline-flex items-center whitespace-nowrap rounded-full bg-ink-deep dark:bg-amber-warm text-cream dark:text-ink-deep text-[13px] font-bold hover:opacity-95"><span class="sm:hidden">Join test</span><span class="hidden sm:inline">Join the closed test</span></a>
+        <button id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu" class="lg:hidden h-10 w-10 grid place-items-center rounded-xl border border-cream-border dark:border-white/15 bg-white dark:bg-ink text-ink dark:text-cream">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <nav id="mobileMenu" class="hidden lg:hidden border-t border-cream-border dark:border-white/10 bg-cream dark:bg-ink-deep px-4 py-2 text-[15px] font-semibold" aria-label="Sections">
+      <a href="#compare" class="m-link block py-3 text-ink dark:text-slate-200">Before &amp; After</a>
+      <a href="#features" class="m-link block py-3 text-ink dark:text-slate-200">Features</a>
+      <a href="#story" class="m-link block py-3 text-ink dark:text-slate-200">Our Story</a>
+      <a href="#privacy" class="m-link block py-3 text-ink dark:text-slate-200">Privacy</a>
+      <a href="#faq" class="m-link block py-3 text-ink dark:text-slate-200">FAQs</a>
+      <a href="play.html" class="block py-3 text-amber-ink dark:text-amber-glow font-bold">✈️ Offline Game</a>
+    </nav>
+  </header>
+
+  <main id="main">
+  <!-- HERO -->
+  <section id="top" class="hero-bg pt-10 pb-14 sm:pt-16 sm:pb-20 border-b border-cream-border dark:border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-10 lg:gap-6 items-center">
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white dark:bg-white/10 border border-cream-border dark:border-white/15 text-[13px] font-semibold text-ink dark:text-amber-glow">
+          <span data-live class="inline-flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>Now on Google Play</span><span data-test class="inline-flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-amber-warm"></span>Closed test open now</span><span data-soon class="inline-flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-amber-warm"></span>Coming soon</span> · Android 8+ · Unlimited entries
+        </div>
+        <div class="flex items-center gap-3.5">
+          <svg class="w-14 h-14 sm:w-16 sm:h-16 shrink-0" viewBox="0 0 80 80" fill="none" aria-hidden="true"><defs><linearGradient id="x1Bg" x1="12" y1="8" x2="68" y2="74" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#354761"/><stop offset="55%" stop-color="#223044"/><stop offset="100%" stop-color="#151E2C"/></linearGradient><radialGradient id="x1Orb" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#FDE2A5"/><stop offset="50%" stop-color="#E59B38"/><stop offset="100%" stop-color="#B96A0D"/></radialGradient></defs><rect width="80" height="80" rx="20" fill="url(#x1Bg)"/><circle cx="56" cy="25.5" r="10.8" fill="url(#x1Orb)"/><path d="M19.5 21.5H38.5C51.6 21.5 61 29.9 61 40.8C61 51.7 51.6 60 38.5 60H19.5V21.5Z" fill="#FAF6EF"/><path d="M29.5 30.8H46.5V35.5L36 47.8H46.9V52.8H29.1V48.1L39.6 35.8H29.5V30.8Z" fill="#1C2738"/></svg>
+          <div>
+            <div class="font-ui text-2xl sm:text-3xl font-extrabold text-ink-deep dark:text-white leading-none">Day<span class="text-amber-honey dark:text-amber-warm">Z</span>ento</div>
+            <div class="text-sm font-medium text-ink-muted dark:text-slate-300 mt-1.5">Track today<span class="text-amber-honey dark:text-amber-warm font-bold">.</span> Shape tomorrow<span class="text-amber-honey dark:text-amber-warm font-bold">.</span></div>
+          </div>
+        </div>
+        <h1 class="v7-h1 font-ui text-[40px] sm:text-5xl lg:text-[56px] font-extrabold text-ink-deep dark:text-white tracking-tight leading-[1.06] dz-balance">
+          Your everyday expense &amp; household tracker—<span class="text-amber-ink dark:text-amber-warm">without the clutter.</span>
+        </h1>
+        <p class="v8-lead text-lg text-ink-muted dark:text-slate-300 leading-relaxed max-w-xl">
+          Built for real daily life: morning milk, vegetable math, itemized grocery bills, monthly bills, festival gifts, lending dues, and to-do lists—all offline-first on your phone. <strong>Unlimited entries</strong> (always unlimited, even in future Pro), <strong>no login</strong>, <strong>no bank linking</strong>, and <strong>ad-free in v1.0</strong>.
+        </p>
+        <div class="v8-cta flex flex-wrap items-center gap-3">
+          <a data-play data-live href="#get" class="inline-flex items-center gap-3 h-14 pl-4 pr-6 rounded-2xl bg-ink-deep dark:bg-amber-warm text-cream dark:text-ink-deep hover:opacity-95"><svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span class="text-left leading-tight"><span class="block text-xs font-semibold opacity-80">Get it on</span><span class="block text-base font-extrabold">Google Play</span></span></a>
+          <span data-soon class="inline-flex items-center gap-3 h-14 pl-4 pr-6 rounded-2xl bg-ink-deep dark:bg-amber-warm text-cream dark:text-ink-deep"><span class="text-left leading-tight"><span class="block text-xs font-semibold opacity-80">Coming soon to</span><span class="block text-base font-extrabold">Google Play</span></span></span>
+          <a data-test href="#join" class="inline-flex items-center gap-3 h-14 pl-4 pr-6 rounded-2xl bg-ink-deep dark:bg-amber-warm text-cream dark:text-ink-deep hover:opacity-95"><span class="text-left leading-tight"><span class="block text-xs font-semibold opacity-80">Before launch</span><span class="block text-base font-extrabold">Join the closed test</span></span></a>
+          <a href="#features" class="inline-flex items-center gap-2 h-14 px-5 rounded-2xl bg-white dark:bg-white/10 border border-cream-border dark:border-white/15 text-ink dark:text-white font-semibold text-base hover:border-amber-warm">See it work <span aria-hidden="true">↓</span></a>
+        </div>
+        <p data-soon class="text-sm font-semibold text-ink-muted dark:text-slate-300">Free · Android 8 and newer · Not out yet</p>
+        <p data-test class="text-sm font-semibold text-ink-muted dark:text-slate-300">Free · Android 8 and newer · On Google Play for everyone after the test</p>
+        <p data-live class="text-sm font-semibold text-ink-muted dark:text-slate-300"><span data-rating hidden></span><span data-platform-note>Free on Google Play · Android 8 and newer</span></p>
+      </div>
+
+      <div class="lg:col-span-5 flex flex-col items-center gap-3">
+        <div class="v8-card" data-v8card>
+          <div class="v8-main">
+            <div class="v8-top"><span>December</span><span class="v8-ok">On track</span></div>
+            <div class="v8-nums">
+              <div><div class="v8-lbl">Spent this month</div><div class="v8-big num" data-v8spent>₹7,450</div></div>
+              <div class="v8-r"><div class="v8-lbl">Safe to spend</div><div class="v8-safe num" data-v8safe>₹45,550</div></div>
+            </div>
+            <div class="v8-bar"><i data-v8bar class="dz-w41"></i></div>
+            <div class="v8-qrow"><span>Tap to try Quick Add:</span><span class="v8-qs"><button type="button" class="v8-q" data-v8q="Milk|95">+ Milk ₹95</button><button type="button" class="v8-q" data-v8q="Veg|180">+ Veg ₹180</button></span></div>
+            <div class="v8-said" data-v8said aria-live="polite"></div>
+          </div>
+          <div class="v8-two">
+            <div class="v8-mini"><b>Unlimited Entries</b><strong>Free &amp; Future Pro</strong><span>No entry caps, ever</span></div>
+            <div class="v8-mini"><b class="g">Offline-First</b><strong>No account · No login</strong><span>Data stays on your phone</span></div>
+          </div>
+          <p class="v8-note">A web preview. The app may look slightly different.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- YOUR CURRENCY (draft v7, S3) -->
+  <section class="v7-cur" aria-labelledby="v7CurT">
+    <div class="v7-wrap">
+      <div><h2 id="v7CurT">Your currency, your way</h2><p>Indian rupee with Indian grouping, more than 100 other currencies, or your own. Amounts look the way they do where you live.</p></div>
+      <ul class="v7-cur-list">
+        <li><b class="num">₹1,25,000</b><span>Indian rupee</span></li>
+        <li><b class="num">$125,000.00</b><span>US dollar</span></li>
+        <li><b class="num">125.000,00&nbsp;€</b><span>Euro, Germany</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- BEFORE & AFTER -->
+  <section id="compare" class="py-16 sm:py-20 bg-cream-warm dark:bg-ink-deep/40 border-b border-cream-border dark:border-white/10 scroll-mt-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div class="max-w-xl">
+          <div class="text-sm sm:text-base font-extrabold uppercase tracking-wider text-amber-ink dark:text-amber-glow mb-2">Before &amp; After</div>
+          <h2 class="font-ui text-3xl sm:text-4xl font-extrabold text-ink-deep dark:text-white tracking-tight">Same everyday life. Far less clutter.</h2>
+        </div>
+        <p class="text-[15px] text-ink-muted dark:text-slate-300 max-w-sm">Pick a moment. Left is how it usually goes, right is the same moment in DayZento.</p>
+      </div>
+      <div class="v8-row flex gap-2 mb-6" role="tablist" aria-label="Everyday scenarios">
+        <button role="tab" aria-selected="true" aria-controls="p-apps" id="t-apps" data-tab="apps" class="tab h-11 px-4 rounded-full text-sm font-bold border">🔒 Typical Expense &amp; Budget Apps</button>
+        <button role="tab" aria-selected="false" aria-controls="p-veg" id="t-veg" data-tab="veg" class="tab h-11 px-4 rounded-full text-sm font-bold border" tabindex="-1">🥬 Vegetable &amp; Fruit Run</button>
+        <button role="tab" aria-selected="false" aria-controls="p-gifts" id="t-gifts" data-tab="gifts" class="tab h-11 px-4 rounded-full text-sm font-bold border" tabindex="-1">💍 Wedding &amp; Festival Gifts</button>
+        <button role="tab" aria-selected="false" aria-controls="p-bills" id="t-bills" data-tab="bills" class="tab h-11 px-4 rounded-full text-sm font-bold border" tabindex="-1">⚡ Variable Monthly Bills</button>
+      </div>
+
+      <!-- Panel: typical apps -->
+      <div role="tabpanel" id="p-apps" aria-labelledby="t-apps" class="panel grid md:grid-cols-2 gap-5">
+        <figure class="rounded-[28px] bg-white dark:bg-ink-deep border border-red-200 dark:border-red-400/25 p-5 sm:p-6">
+          <span class="inline-flex px-3 py-1 rounded-full bg-red-50 dark:bg-red-500/15 text-red-700 dark:text-red-300 text-[13px] font-bold">✕ Before DayZento</span>
+          <div class="mt-4 rounded-3xl bg-slate-100 dark:bg-ink-midnight border border-slate-200 dark:border-white/10 p-4 space-y-2.5" aria-hidden="true">
+            <div class="flex justify-between text-xs font-bold text-slate-500"><span>Step 1 of 4</span><span class="px-2 rounded bg-red-100 text-red-700 dark:bg-red-500/20 dark:text-red-300">Ad</span></div>
+            <div class="font-ui font-extrabold text-ink-deep dark:text-white text-lg">Create your account</div>
+            <div class="h-11 rounded-xl bg-white dark:bg-white/5 border border-slate-300 dark:border-white/15 px-3 flex items-center text-slate-500 text-sm">+91 Mobile number</div>
+            <div class="flex gap-2"><div class="flex-1 h-11 rounded-xl bg-white dark:bg-white/5 border border-slate-300 dark:border-white/15 px-3 flex items-center text-slate-500 text-sm">Enter 6-digit OTP</div><div class="h-11 px-3 rounded-xl bg-slate-300 dark:bg-white/10 flex items-center text-sm font-bold text-slate-600 dark:text-slate-300">Resend 0:29</div></div>
+            <div class="h-11 rounded-xl bg-slate-800 text-white flex items-center justify-center text-sm font-bold">Link your bank account</div>
+            <div class="text-xs text-slate-500 text-center">Free plan: 50 entries a month</div>
+          </div>
+          <figcaption class="mt-4 text-[15px] text-ink-muted dark:text-slate-300 space-y-1.5">
+            <p><strong class="text-ink-deep dark:text-white">Pushy apps that demand too much upfront.</strong></p>
+            <p>Forced sign-up and bank linking before your first rupee. Entry caps mid-month. Cloud-only apps that lag without internet.</p>
+          </figcaption>
+        </figure>
+        <figure class="rounded-[28px] bg-ink-deep dark:bg-ink text-cream border border-amber-warm/40 p-5 sm:p-6">
+          <span class="inline-flex px-3 py-1 rounded-full bg-amber-warm/20 text-amber-glow text-[13px] font-bold">✓ With DayZento</span>
+          <div class="mt-4 rounded-3xl bg-cream text-ink-deep p-4 space-y-2.5" aria-hidden="true">
+            <div class="flex justify-between text-xs font-bold text-ink-muted"><span>Add expense</span><span>First open</span></div>
+            <div class="h-14 rounded-xl bg-white border-2 border-amber-warm px-3 flex items-center justify-between"><span class="font-ui text-2xl font-extrabold num">₹95</span><span class="text-xs font-bold text-ink-muted">Cash</span></div>
+            <div class="flex flex-wrap gap-1.5 text-xs font-bold"><span class="px-2.5 py-1.5 rounded-full bg-ink-deep text-cream">🥛 Milk</span><span class="px-2.5 py-1.5 rounded-full bg-cream-soft">🥬 Vegetables</span><span class="px-2.5 py-1.5 rounded-full bg-cream-soft">🛒 Groceries</span></div>
+            <div class="h-11 rounded-xl bg-amber-warm text-ink-deep flex items-center justify-center text-sm font-extrabold">Save</div>
+            <div class="text-xs text-ink-muted text-center">Saved on this phone · no account</div>
+          </div>
+          <figcaption class="mt-4 text-[15px] text-slate-200 space-y-1.5">
+            <p><strong class="text-white">Calm, offline-first and unlimited.</strong></p>
+            <p>Open it and log in seconds: no forced login, no bank linking, ad-free in v1.0. Unlimited entries in free and future Pro. Manual local backup and Excel export.</p>
+          </figcaption>
+        </figure>
+      </div>
+
+      <!-- Panel: vegetables -->
+      <div role="tabpanel" id="p-veg" aria-labelledby="t-veg" class="panel grid md:grid-cols-2 gap-5" hidden>
+        <figure class="rounded-[28px] bg-white dark:bg-ink-deep border border-red-200 dark:border-red-400/25 p-5 sm:p-6">
+          <span class="inline-flex px-3 py-1 rounded-full bg-red-50 dark:bg-red-500/15 text-red-700 dark:text-red-300 text-[13px] font-bold">✕ Before DayZento</span>
+          <div class="mt-4 rounded-3xl bg-slate-100 dark:bg-ink-midnight border border-slate-200 dark:border-white/10 p-4 space-y-2" aria-hidden="true">
+            <div class="text-xs font-bold text-slate-500">Today · 4 entries</div>
+            <div class="flex justify-between h-10 items-center px-3 rounded-xl bg-white dark:bg-white/5 text-sm"><span>Potatoes</span><span class="num font-bold">₹40</span></div>
+            <div class="flex justify-between h-10 items-center px-3 rounded-xl bg-white dark:bg-white/5 text-sm"><span>Tomatoes</span><span class="num font-bold">₹60</span></div>
+            <div class="flex justify-between h-10 items-center px-3 rounded-xl bg-white dark:bg-white/5 text-sm"><span>Watermelon</span><span class="num font-bold">₹80</span></div>
+            <div class="flex justify-between h-10 items-center px-3 rounded-xl bg-white dark:bg-white/5 text-sm"><span>Mangoes</span><span class="num font-bold">₹180</span></div>
+            <div class="text-xs text-slate-500 text-center">Totalled in a separate calculator app</div>
+          </div>
+          <figcaption class="mt-4 text-[15px] text-ink-muted dark:text-slate-300 space-y-1.5">
+            <p><strong class="text-ink-deep dark:text-white">Four entries, or messy chat notes.</strong></p>
+            <p>Add ₹40 + ₹60 + ₹80 + ₹180 in a calculator, then either clutter your list or forget what cost what.</p>
+          </figcaption>
+        </figure>
+        <figure class="rounded-[28px] bg-ink-deep dark:bg-ink text-cream border border-amber-warm/40 p-5 sm:p-6">
+          <span class="inline-flex px-3 py-1 rounded-full bg-amber-warm/20 text-amber-glow text-[13px] font-bold">✓ With DayZento</span>
+          <div class="mt-4 rounded-3xl bg-cream text-ink-deep p-4 space-y-2" aria-hidden="true">
+            <div class="text-xs font-bold text-ink-muted">Today · 1 entry</div>
+            <div class="rounded-2xl bg-white border border-cream-border p-3">
+              <div class="flex justify-between font-bold text-sm"><span>🥬 Vegetables &amp; Fruits</span><span class="num">₹360</span></div>
+              <div class="mt-2 grid grid-cols-2 gap-x-4 gap-y-1 text-xs text-ink-muted"><span>Potatoes ₹40</span><span>Tomatoes ₹60</span><span>Watermelon ₹80</span><span>Mangoes ₹180</span></div>
+            </div>
+            <div class="h-10 rounded-xl bg-ink-deep text-cream flex items-center px-3 text-sm font-mono">40 + 60 + 80 + 180 <span class="ml-auto font-bold text-amber-glow">= ₹360</span></div>
+          </div>
+          <figcaption class="mt-4 text-[15px] text-slate-200 space-y-1.5">
+            <p><strong class="text-white">One clean itemized entry.</strong></p>
+            <p>Type 40 + 60 + 80 + 180 right in the amount box, or list each item in plain text. All four stay under one entry, searchable later.</p>
+          </figcaption>
+        </figure>
+      </div>
+
+      <!-- Panel: gifts -->
+      <div role="tabpanel" id="p-gifts" aria-labelledby="t-gifts" class="panel grid md:grid-cols-2 gap-5" hidden>
+        <figure class="rounded-[28px] bg-white dark:bg-ink-deep border border-red-200 dark:border-red-400/25 p-5 sm:p-6">
+          <span class="inline-flex px-3 py-1 rounded-full bg-red-50 dark:bg-red-500/15 text-red-700 dark:text-red-300 text-[13px] font-bold">✕ Before DayZento</span>
+          <div class="mt-4 rounded-3xl bg-slate-100 dark:bg-ink-midnight border border-slate-200 dark:border-white/10 p-4 space-y-2 text-sm" aria-hidden="true">
+            <div class="max-w-[80%] px-3 py-2 rounded-2xl rounded-bl-md bg-white dark:bg-white/5">How much did we give at their wedding?</div>
+            <div class="max-w-[80%] ml-auto px-3 py-2 rounded-2xl rounded-br-md bg-slate-300 dark:bg-white/15">₹1,100 or ₹2,100? Check the diary</div>
+            <div class="max-w-[80%] px-3 py-2 rounded-2xl rounded-bl-md bg-white dark:bg-white/5">Can't find it 😕</div>
+            <div class="text-xs text-slate-500 text-center">Birthday remembered the same morning</div>
+          </div>
+          <figcaption class="mt-4 text-[15px] text-ink-muted dark:text-slate-300 space-y-1.5">
+            <p><strong class="text-ink-deep dark:text-white">Guessing before every wedding and festival.</strong></p>
+            <p>Scrolling old photos, notebooks and chat notes, and remembering birthdays too late.</p>
+          </figcaption>
+        </figure>
+        <figure class="rounded-[28px] bg-ink-deep dark:bg-ink text-cream border border-amber-warm/40 p-5 sm:p-6">
+          <span class="inline-flex px-3 py-1 rounded-full bg-amber-warm/20 text-amber-glow text-[13px] font-bold">✓ With DayZento</span>
+          <div class="mt-4 rounded-3xl bg-cream text-ink-deep p-4 space-y-2 text-sm" aria-hidden="true">
+            <div class="flex items-center justify-between px-3 py-2.5 rounded-xl bg-white border border-cream-border"><span><b>💍 Cousin's wedding</b><br><span class="text-xs text-ink-muted">Only once · with a note</span></span><span class="px-2 py-1 rounded-full bg-amber-light text-amber-ink text-xs font-bold">↗ ₹2,100 Given</span></div>
+            <div class="flex items-center justify-between px-3 py-2.5 rounded-xl bg-white border border-cream-border"><span><b>🪔 Diwali family gift</b><br><span class="text-xs text-ink-muted">Silver coin · from Uncle</span></span><span class="px-2 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold">↙ Received</span></div>
+            <div class="flex items-center justify-between px-3 py-2.5 rounded-xl bg-white border border-cream-border"><span><b>🎂 Mom's birthday</b><br><span class="text-xs text-ink-muted">Every year · 10 Dec</span></span><span class="px-2 py-1 rounded-full bg-cream-soft text-xs font-bold">in 5 days</span></div>
+          </div>
+          <figcaption class="mt-4 text-[15px] text-slate-200 space-y-1.5">
+            <p><strong class="text-white">A memory for gifts and occasions.</strong></p>
+            <p>Cash or items with clear Given and Received tags, occasions set to Every year or Only once, and calm reminders ahead of each one.</p>
+          </figcaption>
+        </figure>
+      </div>
+
+      <!-- Panel: bills -->
+      <div role="tabpanel" id="p-bills" aria-labelledby="t-bills" class="panel grid md:grid-cols-2 gap-5" hidden>
+        <figure class="rounded-[28px] bg-white dark:bg-ink-deep border border-red-200 dark:border-red-400/25 p-5 sm:p-6">
+          <span class="inline-flex px-3 py-1 rounded-full bg-red-50 dark:bg-red-500/15 text-red-700 dark:text-red-300 text-[13px] font-bold">✕ Before DayZento</span>
+          <div class="mt-4 rounded-3xl bg-slate-100 dark:bg-ink-midnight border border-slate-200 dark:border-white/10 p-4 space-y-2 text-sm" aria-hidden="true">
+            <div class="flex justify-between h-10 items-center px-3 rounded-xl bg-white dark:bg-white/5"><span>Electricity</span><span class="num font-bold">₹1,200 <span class="text-xs text-red-600 dark:text-red-300">fixed?</span></span></div>
+            <div class="flex justify-between h-10 items-center px-3 rounded-xl bg-white dark:bg-white/5"><span>Cooking gas</span><span class="font-bold text-slate-500">Paid?</span></div>
+            <div class="flex justify-between h-10 items-center px-3 rounded-xl bg-white dark:bg-white/5"><span>House help</span><span class="font-bold text-slate-500">Paid?</span></div>
+            <div class="text-xs text-slate-500 text-center">Balance looked fine until the 28th</div>
+          </div>
+          <figcaption class="mt-4 text-[15px] text-ink-muted dark:text-slate-300 space-y-1.5">
+            <p><strong class="text-ink-deep dark:text-white">Month-end surprises.</strong></p>
+            <p>Electricity changes every month, yet most apps want one fixed amount. Then you can't recall what's already paid.</p>
+          </figcaption>
+        </figure>
+        <figure class="rounded-[28px] bg-ink-deep dark:bg-ink text-cream border border-amber-warm/40 p-5 sm:p-6">
+          <span class="inline-flex px-3 py-1 rounded-full bg-amber-warm/20 text-amber-glow text-[13px] font-bold">✓ With DayZento</span>
+          <div class="mt-4 rounded-3xl bg-cream text-ink-deep p-4 space-y-2 text-sm" aria-hidden="true">
+            <div class="flex justify-between items-center h-11 px-3 rounded-xl bg-white border border-cream-border"><span><span class="px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 text-xs font-bold mr-1">Bill</span> Wi-Fi</span><span class="num font-bold">₹799 <span class="text-xs text-emerald-700">Paid</span></span></div>
+            <div class="flex justify-between items-center h-11 px-3 rounded-xl bg-white border border-cream-border"><span><span class="px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 text-xs font-bold mr-1">Bill</span> House help</span><span class="num font-bold">₹2,500 <span class="text-xs text-ink-muted">Due 1st</span></span></div>
+            <div class="flex justify-between items-center h-11 px-3 rounded-xl bg-white border-2 border-dashed border-amber-warm"><span><span class="px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 text-xs font-bold mr-1">Bill</span> Electricity</span><span class="text-xs font-bold text-amber-ink">Enter amount when paid</span></div>
+          </div>
+          <figcaption class="mt-4 text-[15px] text-slate-200 space-y-1.5">
+            <p><strong class="text-white">Fixed and variable bills, and a real Safe to Spend.</strong></p>
+            <p>Variable bills stay open until you type the exact amount and tap Paid. Bill, Subscription and Investment pills in one list.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES TOUR -->
+  <section id="features" class="py-16 sm:py-24 scroll-mt-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="max-w-2xl mb-6">
+        <div class="text-sm sm:text-base font-extrabold uppercase tracking-wider text-amber-ink dark:text-amber-glow mb-2">Inside v1.0 · Features in Motion</div>
+        <h2 class="font-ui text-3xl sm:text-5xl font-extrabold text-ink-deep dark:text-white tracking-tight leading-tight">Watch Day<span class="v8-z">Z</span>ento handle a real day.</h2>
+      </div>
+      <nav class="v8-row mb-10 flex gap-2" aria-label="Jump to a feature">
+        <a href="#f-calc" class="px-3.5 py-2 rounded-full bg-white dark:bg-ink-deep border border-cream-border dark:border-white/15 text-[13px] font-semibold hover:border-amber-warm">➕ Built-in calculator</a>
+        <a href="#f-item" class="px-3.5 py-2 rounded-full bg-white dark:bg-ink-deep border border-cream-border dark:border-white/15 text-[13px] font-semibold hover:border-amber-warm">🧾 Itemized bills</a>
+        <a href="#f-quick" class="px-3.5 py-2 rounded-full bg-white dark:bg-ink-deep border border-cream-border dark:border-white/15 text-[13px] font-semibold hover:border-amber-warm">📸 Quick Add &amp; scan</a>
+        <a href="#f-pace" class="px-3.5 py-2 rounded-full bg-white dark:bg-ink-deep border border-cream-border dark:border-white/15 text-[13px] font-semibold hover:border-amber-warm">📊 Safe to Spend</a>
+        <a href="#f-gifts" class="px-3.5 py-2 rounded-full bg-white dark:bg-ink-deep border border-cream-border dark:border-white/15 text-[13px] font-semibold hover:border-amber-warm">🎁 Gifts &amp; Occasions</a>
+        <a href="#f-dues" class="px-3.5 py-2 rounded-full bg-white dark:bg-ink-deep border border-cream-border dark:border-white/15 text-[13px] font-semibold hover:border-amber-warm">🤝 To Get &amp; To Pay</a>
+        <a href="#f-todo" class="px-3.5 py-2 rounded-full bg-white dark:bg-ink-deep border border-cream-border dark:border-white/15 text-[13px] font-semibold hover:border-amber-warm">☑️ To-do lists</a>
+        <a href="#f-widget" class="px-3.5 py-2 rounded-full bg-white dark:bg-ink-deep border border-cream-border dark:border-white/15 text-[13px] font-semibold hover:border-amber-warm">🔒 <span data-widget>Widget &amp; App Lock</span><span data-nowidget>App Lock &amp; backups</span></a>
+      </nav>
+
+      <div class="lg:grid lg:grid-cols-12 lg:gap-12">
+        <!-- Sticky phone (desktop) -->
+        <div class="hidden lg:block lg:col-span-5">
+          <div class="sticky top-24 flex flex-col items-center gap-3">
+            <div class="phone"><div class="scr" id="tourScr" aria-live="polite"></div></div>
+            <p class="text-xs text-ink-muted dark:text-slate-400">Simplified preview of the app</p>
+          </div>
+        </div>
+        <!-- Steps -->
+        <ol class="lg:col-span-7 space-y-6 lg:space-y-0" id="steps"></ol>
+      </div>
+
+      <!-- Recurring & investment studio -->
+      <div id="recurring-studio" class="mt-10 scroll-mt-24 rounded-[32px] bg-white dark:bg-ink-deep border border-cream-border dark:border-white/10 p-6 sm:p-8">
+        <div class="grid lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-5 space-y-3">
+            <div class="flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded-full text-[13px] font-semibold bg-blue-50 dark:bg-blue-500/20 text-blue-700 dark:text-blue-300">Bill</span>
+              <span class="px-2.5 py-1 rounded-full text-[13px] font-semibold bg-purple-50 dark:bg-purple-500/20 text-purple-700 dark:text-purple-300">Subscription</span>
+              <span class="px-2.5 py-1 rounded-full text-[13px] font-semibold bg-teal-50 dark:bg-teal-500/20 text-teal-700 dark:text-teal-300">Investment</span>
+            </div>
+            <h3 class="font-ui text-2xl sm:text-3xl font-extrabold text-ink-deep dark:text-white">Recurring bills &amp; investment estimator</h3>
+            <p class="text-[15px] text-ink-muted dark:text-slate-300 leading-relaxed">Fixed bills and variable utilities, where you fill the exact amount only when you mark it paid. Plus a built-in Monthly and One-time investment calculator.</p>
+            <button type="button" data-v8try-rec class="v8-try p-3.5 rounded-2xl bg-cream dark:bg-ink border border-cream-border dark:border-white/10 text-sm text-ink-muted dark:text-slate-300 leading-relaxed"><span class="v8-try-l">Try it</span><strong class="text-ink-deep dark:text-white">e.g.</strong> Keep <em>House help ₹2,500</em> and <em>Wi-Fi ₹799</em> fixed, leave <em>Electricity</em> open until paid, and project ₹5,000 a month.</button>
+          </div>
+          <div data-v8tab="rec" class="lg:col-span-7 p-5 rounded-3xl bg-cream dark:bg-ink border border-cream-border dark:border-white/10">
+            <div class="v8-tabs" role="tablist" aria-label="Recurring or estimator"><button type="button" role="tab" data-k="rec" aria-selected="true">Recurring</button><button type="button" role="tab" data-k="est" aria-selected="false" tabindex="-1">Estimator</button></div>
+            <div class="v8-rec" role="tabpanel" aria-label="Recurring">
+              <div class="v8-bill"><span><b>📶 Wi-Fi ₹799</b><small>Bill · fixed · every month</small></span><span class="v8-act"><span class="v8-paid">Paid ₹799</span></span></div>
+              <div class="v8-bill"><span><b>🧹 House help ₹2,500</b><small>Bill · fixed · every month</small></span><span class="v8-act"><button type="button" class="v8-mark" data-v8pay="2500">Mark paid</button></span></div>
+              <div class="v8-bill"><span><b>⚡ Electricity</b><small>Bill · variable · fill the amount when paid</small></span><span class="v8-act"><input class="v8-in" inputmode="numeric" placeholder="₹ amount" aria-label="Electricity amount this month" /><button type="button" class="v8-mark" data-v8pay="0">Mark paid</button></span></div>
+              <div class="v8-hint" data-v8hint aria-live="polite"></div>
+              <div class="v8-sumrow"><div class="v8-sum" data-v8sum aria-live="polite"></div><button type="button" class="v8-reset" data-v8reset>↻ Reset</button></div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div class="inline-flex rounded-full bg-cream-soft dark:bg-ink-deep p-1 text-sm font-bold" role="group" aria-label="Investment type">
+                <button id="cMonthly" type="button" aria-pressed="true" class="seg h-9 px-4 rounded-full">Monthly</button>
+                <button id="cOnce" type="button" aria-pressed="false" class="seg h-9 px-4 rounded-full">One-time</button>
+              </div>
+              <span class="text-xs text-ink-muted dark:text-slate-400">Estimate only · not financial advice</span>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-5 items-center">
+              <div class="space-y-4">
+                <label class="block"><span class="flex justify-between text-[13px] font-semibold mb-1.5"><span id="cAmtLabel" class="text-ink-muted dark:text-slate-300">Amount a month</span><span id="cAmtOut" class="num font-bold text-ink-deep dark:text-white">₹5,000</span></span><input id="cAmt" type="range" min="500" max="50000" step="500" value="5000" class="w-full dz" /></label>
+                <div class="grid grid-cols-2 gap-3">
+                  <label class="block"><span class="flex justify-between text-[13px] font-semibold mb-1.5"><span class="text-ink-muted dark:text-slate-300">Years</span><span id="cYrsOut" class="num font-bold text-ink-deep dark:text-white">10 yrs</span></span><input id="cYrs" type="range" min="1" max="30" step="1" value="10" class="w-full dz" /></label>
+                  <label class="block"><span class="flex justify-between text-[13px] font-semibold mb-1.5"><span class="text-ink-muted dark:text-slate-300">Return / yr</span><span id="cRateOut" class="num font-bold text-ink-deep dark:text-white">12%</span></span><input id="cRate" type="range" min="4" max="20" step="1" value="12" class="w-full dz" /></label>
+                </div>
+              </div>
+              <div class="bg-white dark:bg-ink-deep border border-cream-border dark:border-white/10 rounded-2xl p-5" aria-live="polite">
+                <div class="text-[13px] font-bold text-ink-muted dark:text-slate-400">Estimated value</div>
+                <div id="cTotal" class="font-ui text-3xl font-extrabold text-ink-deep dark:text-white mt-1 num">₹11,61,695</div>
+                <div class="mt-3 h-2.5 w-full rounded-full bg-cream-soft dark:bg-white/10 overflow-hidden flex"><div id="cBarInv" class="h-full bg-ink dark:bg-slate-400 bar-fill dz-w52"></div><div id="cBarGain" class="h-full bg-amber-warm bar-fill dz-w48"></div></div>
+                <div class="mt-3 space-y-1 text-[13px]">
+                  <div class="flex justify-between"><span class="text-ink-muted dark:text-slate-400">You invest</span><span id="cInv" class="num font-bold text-ink-deep dark:text-white">₹6,00,000</span></div>
+                  <div class="flex justify-between"><span class="text-ink-muted dark:text-slate-400">Estimated gain</span><span id="cGain" class="num font-bold text-amber-ink dark:text-amber-glow">₹5,61,695</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section id="story" class="py-16 sm:py-20 bg-cream-warm dark:bg-ink-deep border-y border-cream-border dark:border-white/10 scroll-mt-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-10">
+      <div class="lg:col-span-5">
+        <h2 class="font-ui text-3xl sm:text-4xl font-extrabold text-ink-deep dark:text-white tracking-tight">How Day<span class="v8-z">Z</span>ento came to be</h2>
+        <p class="mt-2 text-base font-medium text-ink-muted dark:text-slate-300">Real household money isn't a neat monthly statement.</p>
+        <blockquote class="mt-8 font-ui text-2xl sm:text-[28px] font-extrabold leading-snug text-ink-deep dark:text-white">“As fast as a pocket diary. As private as a locked drawer.”</blockquote>
+        <p class="mt-3 text-[15px] text-ink-muted dark:text-slate-300 leading-7">Every feature started as a problem in our own home. The ones still to come will too.</p>
+      </div>
+      <div class="lg:col-span-7">
+      <ol class="relative border-l-2 border-amber-warm/60 ml-2 space-y-8">
+        <li class="pl-7 relative"><span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full border-[3px] border-amber-warm bg-cream-warm dark:bg-ink-deep"></span>
+          <h3 class="font-ui text-lg font-extrabold text-ink-deep dark:text-white">It started in a WhatsApp chat.</h3>
+          <p class="mt-1.5 text-[15px] text-ink-muted dark:text-slate-300 leading-7">We typed every expense into a chat. Busy days left gaps, and catching up meant scrolling back through days of messages. Every month or two, we copied it all into a diary and totalled the month. It was a lot of work, and expenses still slipped through.</p></li>
+        <li class="pl-7 relative v8-long"><span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full border-[3px] border-amber-warm bg-cream-warm dark:bg-ink-deep"></span>
+          <h3 class="font-ui text-lg font-extrabold text-ink-deep dark:text-white">Other apps asked too much.</h3>
+          <p class="mt-1.5 text-[15px] text-ink-muted dark:text-slate-300 leading-7">Entry caps, sign-ups even for one person, ads on every screen, basic features behind Pro, and our data on someone else's server.</p></li>
+        <li class="pl-7 relative v8-long"><span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full border-[3px] border-amber-warm bg-cream-warm dark:bg-ink-deep"></span>
+          <h3 class="font-ui text-lg font-extrabold text-ink-deep dark:text-white">So we built our own.</h3>
+          <p class="mt-1.5 text-[15px] text-ink-muted dark:text-slate-300 leading-7">One small app for our home. Then each everyday hassle became a feature: recurring bills and investments, so the monthly total is never a surprise; Quick Add for the daily milk and tea; the + calculator for the vegetable stall; To Get and To Pay for money lent and borrowed; Gifts and Occasions, so family dates and gifts sit in one place instead of a separate diary.</p></li>
+        <li class="pl-7 relative"><span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full border-[3px] border-amber-warm bg-amber-warm"></span>
+          <h3 class="font-ui text-lg font-extrabold text-ink-deep dark:text-white">Now it's yours too.</h3>
+          <p class="mt-1.5 text-[15px] text-ink-muted dark:text-slate-300 leading-7">We've used it every day at home. It was rebuilt from scratch for Android and <span data-soon>is coming soon to Google Play</span><span data-test>is now with its first testers</span><span data-live>is now on Google Play</span>: free, ad-free in v1.0, unlimited entries. It looks different from the usual money app, and you're adding an expense seconds after opening it.</p></li>
+      </ol>
+      <button type="button" data-v8read class="v8-read">Read the whole story</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- GET THE APP -->
+  <section id="get" data-live class="py-16 sm:py-20 bg-ink-deep text-cream scroll-mt-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-10 items-start">
+      <div class="lg:col-span-6">
+        <h2 class="font-ui text-3xl sm:text-[44px] font-extrabold tracking-tight leading-tight text-white">Get DayZento on Google Play.</h2>
+        <p class="mt-3 text-lg text-slate-300 max-w-lg">Free, ad-free in v1.0, unlimited entries. Install, open, and log your first expense. No login, no bank linking.</p>
+        <div class="mt-7 flex flex-wrap items-center gap-4">
+          <a data-play href="#get" class="inline-flex items-center gap-3 h-16 pl-5 pr-7 rounded-2xl bg-amber-warm text-ink-deep hover:bg-amber-glow"><svg class="w-7 h-7 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span class="text-left leading-tight"><span class="block text-xs font-bold opacity-80">Get it on</span><span class="block text-lg font-extrabold">Google Play</span></span></a>
+          <span class="text-sm font-semibold text-slate-300" data-rating-get hidden></span>
+        </div>
+        <p data-ios-note hidden class="mt-4 max-w-lg px-4 py-3 rounded-2xl bg-white/10 text-[15px] text-slate-200">On an iPhone? DayZento is Android-only for now. <a class="font-bold text-amber-glow underline" href="mailto:dayzento@gmail.com?subject=DayZento%20for%20iPhone">Email us</a> and we'll tell you if an iPhone version comes.</p>
+        <dl class="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-xl text-sm">
+          <div class="rounded-2xl bg-white/5 border border-white/10 p-3"><dt class="text-slate-400 text-xs font-semibold">Version</dt><dd class="font-bold text-white mt-0.5">1.0</dd></div>
+          <div class="rounded-2xl bg-white/5 border border-white/10 p-3"><dt class="text-slate-400 text-xs font-semibold">Needs</dt><dd class="font-bold text-white mt-0.5">Android 8+</dd></div>
+          <div class="rounded-2xl bg-white/5 border border-white/10 p-3"><dt class="text-slate-400 text-xs font-semibold">Language</dt><dd class="font-bold text-white mt-0.5">English</dd></div>
+          <div class="rounded-2xl bg-white/5 border border-white/10 p-3"><dt class="text-slate-400 text-xs font-semibold">Currency</dt><dd class="font-bold text-white mt-0.5">₹ and 100+ more</dd></div>
+        </dl>
+      </div>
+      <div class="lg:col-span-6 grid sm:grid-cols-2 gap-4">
+        <div data-qr-card class="rounded-3xl bg-cream text-ink-deep p-5 flex flex-col items-center text-center">
+          <div id="qr" class="w-44 h-44 grid place-items-center" aria-label="QR code for DayZento on Google Play"></div>
+          <p class="mt-3 font-bold">Scan with your Android phone</p>
+          <p class="text-xs text-ink-muted mt-1">Opens DayZento on Google Play</p>
+        </div>
+        <div class="rounded-3xl bg-white/5 border border-white/10 p-5">
+          <h3 class="font-ui text-lg font-extrabold text-amber-glow">What's new in 1.0</h3>
+          <ul class="mt-3 space-y-2 text-[15px] text-slate-200">
+            <li>✓ Built-in + calculator</li><li>✓ Itemized entries</li><li>✓ Quick Add &amp; bill scan</li><li>✓ Safe to Spend &amp; alerts</li><li>✓ Gifts, occasions, To get &amp; To pay</li><li>✓ To-do lists<span data-widget>, widget</span>, app lock</li><li>✓ Local backup &amp; Excel</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- JOIN THE CLOSED TEST (before launch only; P2S9-3 point 6) -->
+  <section id="join" data-test class="py-16 sm:py-20 bg-ink-deep text-cream scroll-mt-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <h2 class="font-ui text-3xl sm:text-[44px] font-extrabold tracking-tight leading-tight text-white">Join the closed test.</h2>
+      <p class="mt-3 text-lg text-slate-300 max-w-lg">Free, ad-free in v1.0, unlimited entries. Before DayZento goes on Google Play for everyone, testers use it for 14 days and tell us what to fix. You need an Android phone, Android 8 or newer.</p>
+      <ol class="join-steps mt-8 grid md:grid-cols-3 gap-4">
+        <li class="join-step rounded-3xl bg-white/5 border border-white/10 p-6"><span class="w-9 h-9 rounded-full bg-amber-warm text-ink-deep font-extrabold grid place-items-center">1</span><h3 class="mt-3 font-ui text-lg font-extrabold text-white">Join the testers group</h3><p class="mt-1.5 text-[15px] text-slate-300">A Google Group anyone can join, with the Gmail you use on your phone. Only we can see who has joined.</p><span class="soon">Group link added in P2S9-5</span></li>
+        <li class="join-step rounded-3xl bg-white/5 border border-white/10 p-6"><span class="w-9 h-9 rounded-full bg-amber-warm text-ink-deep font-extrabold grid place-items-center">2</span><h3 class="mt-3 font-ui text-lg font-extrabold text-white">Open the test link on your phone</h3><p class="mt-1.5 text-[15px] text-slate-300">Tap Become a tester, then install DayZento from Google Play. Updates come through Google Play like any other app.</p><span class="soon">Test link added in P2S9-5</span></li>
+        <li class="join-step rounded-3xl bg-white/5 border border-white/10 p-6"><span class="w-9 h-9 rounded-full bg-amber-warm text-ink-deep font-extrabold grid place-items-center">3</span><h3 class="mt-3 font-ui text-lg font-extrabold text-white">Tell us what you find</h3><p class="mt-1.5 text-[15px] text-slate-300">Email <button type="button" data-copy-email class="font-bold text-amber-glow underline">dayzento@gmail.com</button> with your phone model and what happened. A screenshot helps. No reply? Check your Spam folder.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- GETTING STARTED -->
+  <section id="help" class="py-16 sm:py-20 bg-cream-warm dark:bg-ink-deep/40 border-b border-cream-border dark:border-white/10 scroll-mt-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <h2 class="font-ui text-3xl sm:text-4xl font-extrabold text-ink-deep dark:text-white tracking-tight">Set up in a minute.</h2>
+      <ol class="mt-8 grid md:grid-cols-3 gap-4">
+        <li class="rounded-3xl bg-white dark:bg-ink-deep border border-cream-border dark:border-white/10 p-6"><span class="w-9 h-9 rounded-full bg-amber-warm text-ink-deep font-extrabold grid place-items-center">1</span><h3 class="mt-3 font-ui text-lg font-extrabold text-ink-deep dark:text-white">Set your monthly budget</h3><p class="mt-1.5 text-[15px] text-ink-muted dark:text-slate-300">One number is enough to start. Safe to Spend works from it straight away.</p><div class="v8-budw" aria-hidden="true"><div class="v8-bud"><i></i><s></s></div><div class="v8-budl"><span>Spent <b>₹12,300</b></span><span>Budget <b>₹30,000</b></span></div></div></li>
+        <li class="rounded-3xl bg-white dark:bg-ink-deep border border-cream-border dark:border-white/10 p-6"><span class="w-9 h-9 rounded-full bg-amber-warm text-ink-deep font-extrabold grid place-items-center">2</span><h3 class="mt-3 font-ui text-lg font-extrabold text-ink-deep dark:text-white">Add your daily repeats</h3><p class="mt-1.5 text-[15px] text-ink-muted dark:text-slate-300">Milk, tea, auto: save them as Quick Add pills on Home, then log each in one tap.</p><div class="v8-vis" aria-hidden="true"><span class="v8-pill">🥛 Milk ₹95</span><span class="v8-pill">☕ Tea ₹40</span></div></li>
+        <li class="rounded-3xl bg-white dark:bg-ink-deep border border-cream-border dark:border-white/10 p-6"><span class="w-9 h-9 rounded-full bg-amber-warm text-ink-deep font-extrabold grid place-items-center">3</span><h3 class="mt-3 font-ui text-lg font-extrabold text-ink-deep dark:text-white">Put your bills in Recurring</h3><p class="mt-1.5 text-[15px] text-ink-muted dark:text-slate-300">Fixed ones like Wi-Fi, and variable ones like electricity that you fill when paid.</p><div class="v8-vis" aria-hidden="true"><span class="v8-billc">⚡ Electricity <b>✓ Paid</b></span></div></li>
+      </ol>
+      <div class="mt-4 grid md:grid-cols-2 gap-4">
+        <div class="rounded-3xl bg-white dark:bg-ink-deep border border-cream-border dark:border-white/10 p-6"><h3 class="font-ui text-lg font-extrabold text-ink-deep dark:text-white">Moving to a new phone</h3><p class="mt-1.5 text-[15px] text-ink-muted dark:text-slate-300">In Settings, make a local backup, copy the file to your new phone, install DayZento there and restore it. Excel export and import works too.</p><div class="v8-move" aria-hidden="true"><span class="v8-ph"><i class="v8-mf"></i><i class="v8-mf"></i><i class="v8-mf"></i></span><span class="v8-way"><i class="v8-mf"></i></span><span class="v8-ph"><i class="v8-mf"></i><i class="v8-mf"></i></span></div></div>
+        <div class="rounded-3xl bg-white dark:bg-ink-deep border border-cream-border dark:border-white/10 p-6"><h3 class="font-ui text-lg font-extrabold text-ink-deep dark:text-white">Found a bug or have an idea?</h3><p class="mt-1.5 text-[15px] text-ink-muted dark:text-slate-300">Email <button type="button" data-copy-email class="font-bold text-amber-ink dark:text-amber-glow underline">dayzento@gmail.com</button> with your phone model and what happened. A screenshot helps. No reply? Check your Spam folder.<span data-live> Reviews on Google Play help too.</span></p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRIVACY -->
+  <section id="privacy" class="py-16 sm:py-24 border-b border-cream-border dark:border-white/10 scroll-mt-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-8 items-stretch">
+      <div class="lg:col-span-7 bg-white dark:bg-ink-deep border border-cream-border dark:border-white/10 rounded-[28px] p-6 sm:p-8 flex flex-col">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <span class="text-sm font-extrabold uppercase tracking-wider text-amber-ink dark:text-amber-glow">Offline-First Proof</span>
+          <button id="planeBtn" type="button" aria-pressed="false" class="inline-flex items-center gap-2 h-10 px-4 rounded-full bg-cream-warm dark:bg-ink border border-cream-border dark:border-white/15 text-[13px] font-bold hover:border-amber-warm">✈️ <span id="planeText">Test Airplane Mode: OFF</span></button>
+        </div>
+        <h2 class="font-ui text-2xl sm:text-3xl font-extrabold text-ink-deep dark:text-white">Flip Airplane Mode. Everything still works.</h2>
+        <p class="mt-2 text-[15px] text-ink-muted dark:text-slate-300 leading-relaxed">DayZento v1.0 runs offline-first with no server of its own, no login, and no ad or analytics libraries. It is ad-free in v1.0.</p>
+        <div class="mt-6 grid sm:grid-cols-2 gap-3 text-sm">
+          <div class="p-3.5 rounded-2xl bg-cream-warm dark:bg-ink border border-cream-border dark:border-white/10 flex items-center justify-between gap-2"><span class="font-bold text-ink-deep dark:text-white">Expense &amp; budget logging</span><span class="plane px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 font-bold text-xs whitespace-nowrap">Ready</span></div>
+          <div class="p-3.5 rounded-2xl bg-cream-warm dark:bg-ink border border-cream-border dark:border-white/10 flex items-center justify-between gap-2"><span class="font-bold text-ink-deep dark:text-white">On-device camera bill scan<sup class="dz-sup">*</sup></span><span class="plane px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 font-bold text-xs whitespace-nowrap">Ready</span></div>
+          <div class="p-3.5 rounded-2xl bg-cream-warm dark:bg-ink border border-cream-border dark:border-white/10 flex items-center justify-between gap-2"><span class="font-bold text-ink-deep dark:text-white">Local backup &amp; Excel export</span><span class="plane px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 font-bold text-xs whitespace-nowrap">Ready</span></div>
+          <div class="p-3.5 rounded-2xl bg-cream-warm dark:bg-ink border border-cream-border dark:border-white/10 flex items-center justify-between gap-2"><span class="font-bold text-ink-deep dark:text-white">Ad and analytics libraries</span><span class="px-2.5 py-0.5 rounded-full bg-ink-deep dark:bg-amber-warm text-amber-glow dark:text-ink-deep font-bold num">0</span></div>
+        </div>
+        <p class="dz-foot"><sup>*</sup> Bill scan reads the bill on your phone. Google's scanner sends Google usage figures, never the bill image or its text, and the first scan may need the internet once to download the scanner. Details: <a class="underline" href="privacy.html">Privacy Policy</a>, section 3.1.</p>
+        <div class="mt-5 p-4 rounded-2xl bg-amber-light dark:bg-white/5 border border-amber-warm/40 text-[15px] text-ink-deep dark:text-slate-200 leading-relaxed">
+          <strong>This website works offline too.</strong> After your first visit, turn on airplane mode and reload this page. When you're offline, the game below is waiting.
+          <div class="mt-3"><a href="play.html" class="inline-flex items-center h-11 px-5 rounded-full bg-ink-deep dark:bg-amber-warm text-cream dark:text-ink-deep text-sm font-bold">✈️ Play the Offline Game →</a></div>
+        </div>
+      </div>
+      <div class="lg:col-span-5 bg-cream-warm dark:bg-ink-deep border border-cream-border dark:border-white/15 rounded-[28px] p-6 sm:p-8 flex flex-col justify-between">
+        <div>
+          <div class="w-11 h-11 rounded-2xl bg-white dark:bg-ink border border-cream-border dark:border-white/10 text-ink dark:text-amber-warm grid place-items-center mb-4"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 4v5c0 5-3.5 8.5-7 9-3.5-.5-7-4-7-9V7l7-4z"/></svg></div>
+          <h3 class="font-ui text-2xl font-extrabold text-ink-deep dark:text-white">Privacy Policy</h3>
+          <ul class="v8-pp">
+            <li>Your entries stay in the app's private storage on your phone. We cannot see them.</li>
+            <li>Bill scan reads the bill on your phone. The image is not sent to us or to Google, and it is not kept.</li>
+            <li>Backups and Excel files go only where you choose on Android's Save screen.</li>
+            <li>Emails you send us are deleted 3 months after our last reply.</li>
+          </ul>
+          <div class="mt-5 flex flex-wrap gap-2.5">
+            <a href="privacy.html" class="inline-flex items-center h-11 px-5 rounded-full bg-ink-deep dark:bg-amber-warm text-cream dark:text-ink-deep text-sm font-bold">Read the Privacy Policy</a>
+            <a href="terms.html" class="inline-flex items-center h-11 px-5 rounded-full bg-white dark:bg-ink border border-cream-border dark:border-white/15 text-sm font-semibold">Terms of Use</a>
+          </div>
+        </div>
+        <div class="mt-6 pt-4 border-t border-cream-border dark:border-white/10 flex flex-wrap items-center justify-between gap-2 text-sm">
+          <span class="text-ink-muted dark:text-slate-400">Privacy questions?</span>
+          <button type="button" data-copy-email class="font-bold text-amber-ink dark:text-amber-glow hover:underline">dayzento@gmail.com</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="py-16 sm:py-24 scroll-mt-16">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6">
+      <div class="text-center mb-10">
+        <div class="text-sm sm:text-base font-extrabold uppercase tracking-wider text-amber-ink dark:text-amber-glow mb-2">FAQs</div>
+        <h2 class="font-ui text-3xl sm:text-4xl font-extrabold text-ink-deep dark:text-white">Clear answers before you install.</h2>
+      </div>
+      <div class="v8-filter"><input type="search" id="v8q" placeholder="Search the FAQs" aria-label="Search the FAQs" autocomplete="off" /><p id="v8none" class="v8-none" hidden>No match? <a href="mailto:dayzento@gmail.com">Email us</a></p></div>
+      <div class="space-y-3">
+        <details open class="bg-white dark:bg-ink-deep border border-cream-border dark:border-white/10 rounded-2xl">
+          <summary class="px-5 py-4 flex items-center justify-between gap-4 font-bold text-base text-ink-deep dark:text-white">Are entries really unlimited? What about future Pro or ads?<span class="plus w-8 h-8 shrink-0 rounded-full bg-cream-soft dark:bg-white/10 grid place-items-center transition-transform" aria-hidden="true">+</span></summary>
+          <p class="px-5 pb-5 text-[15px] text-ink-muted dark:text-slate-300 leading-relaxed">Yes. Entries are unlimited in v1.0 and will stay unlimited in the free version and any future Pro. DayZento is ad-free in v1.0. Light ads may be considered for the free version later; future Pro adds brand-new features and add-ons, never caps on your basic entries.</p>
+        </details>
+        <details class="bg-white dark:bg-ink-deep border border-cream-border dark:border-white/10 rounded-2xl">
+          <summary class="px-5 py-4 flex items-center justify-between gap-4 font-bold text-base text-ink-deep dark:text-white">Do I need to create an account or link my bank?<span class="plus w-8 h-8 shrink-0 rounded-full bg-cream-soft dark:bg-white/10 grid place-items-center transition-transform" aria-hidden="true">+</span></summary>
+          <p class="px-5 pb-5 text-[15px] text-ink-muted dark:text-slate-300 leading-relaxed">No. Open DayZento and log your first expense straight away. There is no forced login, no OTP and no bank account linking.</p>
+        </details>
+        <details class="bg-white dark:bg-ink-deep border border-cream-border dark:border-white/10 rounded-2xl">
+          <summary class="px-5 py-4 flex items-center justify-between gap-4 font-bold text-base text-ink-deep dark:text-white">Does it work with my currency?<span class="plus w-8 h-8 shrink-0 rounded-full bg-cream-soft dark:bg-white/10 grid place-items-center transition-transform" aria-hidden="true">+</span></summary>
+          <p class="px-5 pb-5 text-[15px] text-ink-muted dark:text-slate-300 leading-relaxed">Yes. Indian rupee with Indian grouping (₹1,25,000), more than 100 other currencies, or your own. Pick yours when you first open the app, or later in Settings.</p>
+        </details>
+        <details class="bg-white dark:bg-ink-deep border border-cream-border dark:border-white/10 rounded-2xl">
+          <summary class="px-5 py-4 flex items-center justify-between gap-4 font-bold text-base text-ink-deep dark:text-white">Where is my data stored, and how do I move to a new phone?<span class="plus w-8 h-8 shrink-0 rounded-full bg-cream-soft dark:bg-white/10 grid place-items-center transition-transform" aria-hidden="true">+</span></summary>
+          <p class="px-5 pb-5 text-[15px] text-ink-muted dark:text-slate-300 leading-relaxed">On your phone. Use manual local backup and restore, or Excel export and import, in Settings whenever you want a copy or switch phones.</p>
+        </details>
+        <details class="bg-white dark:bg-ink-deep border border-cream-border dark:border-white/10 rounded-2xl">
+          <summary class="px-5 py-4 flex items-center justify-between gap-4 font-bold text-base text-ink-deep dark:text-white">Does DayZento work without internet?<span class="plus w-8 h-8 shrink-0 rounded-full bg-cream-soft dark:bg-white/10 grid place-items-center transition-transform" aria-hidden="true">+</span></summary>
+          <p class="px-5 pb-5 text-[15px] text-ink-muted dark:text-slate-300 leading-relaxed">Yes. v1.0 runs offline-first with no server of its own. Bill scan reads the bill on your phone; the very first scan may need the internet once, to download Google's scanner.</p>
+        </details>
+        <details class="bg-white dark:bg-ink-deep border border-cream-border dark:border-white/10 rounded-2xl">
+          <summary class="px-5 py-4 flex items-center justify-between gap-4 font-bold text-base text-ink-deep dark:text-white">Does DayZento read my SMS?<span class="plus w-8 h-8 shrink-0 rounded-full bg-cream-soft dark:bg-white/10 grid place-items-center transition-transform" aria-hidden="true">+</span></summary>
+          <p class="px-5 pb-5 text-[15px] text-ink-muted dark:text-slate-300 leading-relaxed">No. DayZento v1.0 does not read your SMS and does not ask for SMS permission.</p>
+        </details>
+        <details class="bg-white dark:bg-ink-deep border border-cream-border dark:border-white/10 rounded-2xl">
+          <summary class="px-5 py-4 flex items-center justify-between gap-4 font-bold text-base text-ink-deep dark:text-white">Can two people share the same entries?<span class="plus w-8 h-8 shrink-0 rounded-full bg-cream-soft dark:bg-white/10 grid place-items-center transition-transform" aria-hidden="true">+</span></summary>
+          <p class="px-5 pb-5 text-[15px] text-ink-muted dark:text-slate-300 leading-relaxed">Not in v1.0. There is no account, and each phone keeps its own entries.</p>
+        </details>
+        <details class="bg-white dark:bg-ink-deep border border-cream-border dark:border-white/10 rounded-2xl">
+          <summary class="px-5 py-4 flex items-center justify-between gap-4 font-bold text-base text-ink-deep dark:text-white">What happens if I uninstall?<span class="plus w-8 h-8 shrink-0 rounded-full bg-cream-soft dark:bg-white/10 grid place-items-center transition-transform" aria-hidden="true">+</span></summary>
+          <p class="px-5 pb-5 text-[15px] text-ink-muted dark:text-slate-300 leading-relaxed">Everything on that phone is deleted with the app. Export a backup first if you want to keep your entries.</p>
+        </details>
+        <details class="bg-white dark:bg-ink-deep border border-cream-border dark:border-white/10 rounded-2xl">
+          <summary class="px-5 py-4 flex items-center justify-between gap-4 font-bold text-base text-ink-deep dark:text-white">Is DayZento on iPhone?<span class="plus w-8 h-8 shrink-0 rounded-full bg-cream-soft dark:bg-white/10 grid place-items-center transition-transform" aria-hidden="true">+</span></summary>
+          <p class="px-5 pb-5 text-[15px] text-ink-muted dark:text-slate-300 leading-relaxed">No. v1.0 is for Android phones, Android 8 and newer.</p>
+        </details>
+        <details class="bg-white dark:bg-ink-deep border border-cream-border dark:border-white/10 rounded-2xl">
+          <summary class="px-5 py-4 flex items-center justify-between gap-4 font-bold text-base text-ink-deep dark:text-white">How do I delete my data?<span class="plus w-8 h-8 shrink-0 rounded-full bg-cream-soft dark:bg-white/10 grid place-items-center transition-transform" aria-hidden="true">+</span></summary>
+          <p class="px-5 pb-5 text-[15px] text-ink-muted dark:text-slate-300 leading-relaxed">Use Settings › Delete all data, or uninstall the app. Either deletes everything on that phone and cannot be undone, so export a backup first if you may want it. To have your emails to us deleted sooner, just ask us.</p>
+        </details>
+        <details class="bg-white dark:bg-ink-deep border border-cream-border dark:border-white/10 rounded-2xl">
+          <summary class="px-5 py-4 flex items-center justify-between gap-4 font-bold text-base text-ink-deep dark:text-white">What does v1.0 mean?<span class="plus w-8 h-8 shrink-0 rounded-full bg-cream-soft dark:bg-white/10 grid place-items-center transition-transform" aria-hidden="true">+</span></summary>
+          <p class="px-5 pb-5 text-[15px] text-ink-muted dark:text-slate-300 leading-relaxed">v1.0 means version 1.0 and its small updates (1.0.1, 1.0.2 and so on). "Ad-free in v1.0" covers every one of them.</p>
+        </details>
+        <details class="bg-white dark:bg-ink-deep border border-cream-border dark:border-white/10 rounded-2xl">
+          <summary class="px-5 py-4 flex items-center justify-between gap-4 font-bold text-base text-ink-deep dark:text-white">How do I install DayZento?<span class="plus w-8 h-8 shrink-0 rounded-full bg-cream-soft dark:bg-white/10 grid place-items-center transition-transform" aria-hidden="true">+</span></summary>
+          <p class="px-5 pb-5 text-[15px] text-ink-muted dark:text-slate-300 leading-relaxed"><span data-live>On your Android phone (Android 8 or newer), tap Get it on Google Play and then Install. On a computer, scan the code in Get the app with your phone. No account is needed after install.</span><span data-soon>DayZento is coming soon to Google Play, so there is nothing to install yet. You will need an Android phone, Android 8 or newer, and no account after install.</span><span data-test>Before launch, join the closed test: join the testers group, then open the test link on your Android phone (Android 8 or newer) and install from Google Play. The steps are in <a href="#join" class="v8-alink">Join the closed test</a> above. No account is needed after install.</span></p>
+        </details>
+        <details class="bg-white dark:bg-ink-deep border border-cream-border dark:border-white/10 rounded-2xl">
+          <summary class="px-5 py-4 flex items-center justify-between gap-4 font-bold text-base text-ink-deep dark:text-white">How do I report a bug or suggest a feature?<span class="plus w-8 h-8 shrink-0 rounded-full bg-cream-soft dark:bg-white/10 grid place-items-center transition-transform" aria-hidden="true">+</span></summary>
+          <p class="px-5 pb-5 text-[15px] text-ink-muted dark:text-slate-300 leading-relaxed">Email <a href="mailto:dayzento@gmail.com" class="v8-alink">dayzento@gmail.com</a> with your phone model and what happened; a screenshot helps. No reply? Check your Spam folder, and mark our email "Not spam" if it is there.<span data-live> You can also leave a review on Google Play.</span></p>
+        </details>
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-cream-border dark:border-white/10 bg-cream-warm dark:bg-ink-deep py-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-5">
+      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
+        <div class="flex items-center gap-3">
+          <svg class="w-8 h-8 shrink-0" viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#1E293B"/><circle cx="44.5" cy="20.5" r="8.5" fill="#E59B38"/><path d="M15.5 17H31C41.5 17 49 23.8 49 32.5C49 41.2 41.5 48 31 48H15.5V17Z" fill="#FAF6EF"/><path d="M23.5 24.5H37.2V28.3L28.8 38.2H37.5V42.3H23.2V38.5L31.6 28.6H23.5V24.5Z" fill="#1E293B"/></svg>
+          <div>
+            <div class="font-ui font-extrabold text-ink-deep dark:text-white">Day<span class="text-amber-honey dark:text-amber-warm">Z</span>ento</div>
+            <div class="text-[13px] text-ink-muted dark:text-slate-400">Track today<span class="text-amber-honey dark:text-amber-warm font-bold">.</span> Shape tomorrow<span class="text-amber-honey dark:text-amber-warm font-bold">.</span></div>
+          </div>
+        </div>
+        <nav class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-semibold text-ink-muted dark:text-slate-300" aria-label="Footer">
+          <a data-live href="#get" class="hover:text-ink-deep dark:hover:text-white">Get the app</a><a data-test href="#join" class="hover:text-ink-deep dark:hover:text-white">Join the closed test</a>
+          <a href="#features" class="hover:text-ink-deep dark:hover:text-white">Features</a>
+          <a href="privacy.html" class="hover:text-ink-deep dark:hover:text-white">Privacy Policy</a>
+          <a href="terms.html" class="hover:text-ink-deep dark:hover:text-white">Terms</a>
+          <a href="play.html" class="hover:text-ink-deep dark:hover:text-white">Offline Game</a>
+          <a href="mailto:dayzento@gmail.com" class="text-ink-deep dark:text-amber-glow hover:underline">dayzento@gmail.com</a>
+        </nav>
+        <div class="text-[13px] text-ink-muted dark:text-slate-400">© 2026 DayZento</div>
+      </div>
+      <div class="pt-4 border-t border-cream-border dark:border-white/10 text-[13px] text-ink-muted dark:text-slate-400 flex flex-wrap justify-between gap-2">
+        <span>Interactive visuals on this website are simplified previews; actual UI/UX in the Android app may differ slightly.</span>
+        <span>Offline-first · Unlimited entries</span>
+      </div>
+    </div>
+  </footer>
+
+  <button id="toTop" type="button" aria-label="Back to top" class="fixed bottom-6 right-5 z-40 w-12 h-12 rounded-full bg-ink-deep dark:bg-amber-warm text-cream dark:text-ink-deep shadow-lg grid place-items-center opacity-0 pointer-events-none translate-y-3 transition-all duration-300">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>
+  </button>
+  <div id="toast" role="status" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-ink-deep dark:bg-amber-warm text-cream dark:text-ink-deep text-sm font-bold px-4 py-2.5 rounded-full shadow-xl"></div>
+
+  <script src="js/qrcode.js"></script>
+  <script src="js/site.js"></script>
+  <script src="js/v8.js"></script>
+</body>
+</html>

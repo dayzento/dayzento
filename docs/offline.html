@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en" class="st-soon no-widget">
+<head>
+<meta charset="UTF-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-CMqiRAh9yAKBQ3cy+RSI2cY2deJ2JbpX/XK0sS3DJgo='; style-src 'self' 'sha256-T0IAmMIVHJIWOx3QLeT1UpjrmWmnEQGoZ3hbjJZd5NA='; img-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>You're offline — DayZento</title>
+<meta name="robots" content="noindex" />
+<meta name="theme-color" content="#111924" />
+<!-- Shown by sw.js for a page that was never saved while the internet is off (point 5).
+     Self-contained on purpose: no fonts, styles or scripts from other files, so it always opens. -->
+<style>
+  *{box-sizing:border-box;min-width:0}
+  html,body{margin:0;height:100%}
+  body{font:16px/1.55 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#FAF6EF;background:#111924;display:flex;flex-direction:column;overflow-x:clip}
+  .sky{position:relative;flex:1;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:32px 20px 0;overflow:hidden;
+    background:radial-gradient(60% 45% at 50% 100%,rgba(229,155,56,.38) 0%,rgba(229,155,56,0) 70%),linear-gradient(180deg,#0B121C 0%,#16212F 62%,#263448 100%)}
+  .star{position:absolute;width:2px;height:2px;border-radius:50%;background:#FAF6EF;opacity:.55}
+  .card{position:relative;width:100%;max-width:520px;text-align:center;padding-bottom:150px}
+  .logo{width:64px;height:64px;margin:0 auto 12px;display:block}
+  .brand{font-size:28px;font-weight:800;line-height:1;color:#FFFFFF;letter-spacing:-.01em}
+  .brand span,.tag span{color:#F2A23A}
+  .tag{margin:8px 0 26px;font-size:14px;font-weight:500;color:#CBD5E1}
+  h1{font-size:clamp(28px,6vw,40px);line-height:1.1;margin:0 0 14px;font-weight:800;letter-spacing:-.01em}
+  h1 span{color:#F2A23A}
+  p{margin:0 auto 26px;max-width:42ch;color:#CBD5E1}
+  .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+  a,button{font:inherit;font-weight:700;font-size:15px;min-height:48px;padding:0 22px;border-radius:999px;display:inline-flex;align-items:center;gap:8px;cursor:pointer;text-decoration:none}
+  .go{background:#E59B38;color:#111924;border:0}
+  .try{background:transparent;color:#FAF6EF;border:1.5px solid rgba(250,246,239,.35)}
+  a:focus-visible,button:focus-visible{outline:3px solid #F7C97B;outline-offset:3px}
+  .sun{position:absolute;left:50%;bottom:-70px;width:180px;height:180px;margin-left:-90px;border-radius:50%;background:radial-gradient(circle,#F7C97B 0%,#E59B38 60%,#C97A12 100%);box-shadow:0 0 90px 30px rgba(229,155,56,.35)}
+  .land{position:relative;height:56px;background:#0B121C;border-top:1px solid rgba(229,155,56,.35)}
+  .note{position:absolute;inset:auto 0 16px;text-align:center;font-size:13px;color:#94A3B8}
+  @media (prefers-reduced-motion:no-preference){.sun{animation:rise 6s ease-in-out infinite alternate}@keyframes rise{to{transform:translateY(-10px)}}}
+</style>
+</head>
+<body>
+  <main class="sky">
+    <div class="card">
+      <svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><path d="M24,100c-13.25,0 -24,-10.75 -24,-24v-52c0,-13.25 10.75,-24 24,-24h52c13.25,0 24,10.75 24,24v52c0,13.25 -10.75,24 -24,24z" fill="#1E2A3A"/><path d="M57,30c0,-7.18 5.82,-13 13,-13c7.18,0 13,5.82 13,13c0,7.18 -5.82,13 -13,13c-3.74,0 -7.11,-1.58 -9.48,-4.1c0.3,-0.56 0.48,-1.21 0.48,-1.9c0,-2.09-1.6,-3.81 -3.65,-3.98c-0.23,-0.97 -0.35,-1.98 -0.35,-3.02z" fill="#F2A23A"/><path d="M24,22h23c15.46,0 28,12.54 28,28c0,15.46 -12.54,28 -28,28h-23zM33,40.5h16.23l-17.84,20.17c-0.55,0.62 -0.89,1.44 -0.89,2.33c0,1.93 1.57,3.5 3.5,3.5h25v-7h-17.23l17.84,-20.17c0.55,-0.62 0.89,-1.44 0.89,-2.33c0,-1.93 -1.57,-3.5 -3.5,-3.5h-24z" fill="#FBF7F0"/></svg>
+      <div class="brand">Day<span>Z</span>ento</div>
+      <div class="tag">Track today<span>.</span> Shape tomorrow<span>.</span></div>
+      <h1>This page needs the internet. <span>The DayZento app doesn't.</span></h1>
+      <p>You're offline, and this page wasn't saved on your device yet. The DayZento app keeps working with no internet, and so does our little game.</p>
+      <div class="row">
+        <a class="go" href="play.html">✈️ Play the offline game</a>
+        <button class="try" type="button" id="retry">Try again</button>
+      </div>
+    </div>
+    <div class="sun" aria-hidden="true"></div>
+  </main>
+  <div class="land"><div class="note">This page opens again by itself when you're back online.</div></div>
+  <script>
+  {
+    // A few stars, placed once.
+    const sky = document.querySelector('.sky');
+    for (let i = 0; i < 40; i++) {
+      const s = document.createElement('i');
+      s.className = 'star';
+      s.style.left = Math.random() * 100 + '%';
+      s.style.top = Math.random() * 55 + '%';
+      sky.appendChild(s);
+    }
+    document.getElementById('retry').addEventListener('click', () => location.reload());
+    // Back online: load the page the visitor asked for.
+    addEventListener('online', () => location.reload());
+  }
+  </script>
+</body>
+</html>

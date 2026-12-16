@@ -1,0 +1,45 @@
+/* DayZento website: rules outside the compiled Tailwind (P2S9-4, from mockup v8). Loaded before v8.css and tw.css. */
+
+/* Launch state (point 6, record 2; soon added in P2S9-6): tools/build.mjs --state sets html.st-soon (before the
+   test), html.st-test (closed test) or html.st-live (on Google Play). Every state line carries data-soon, data-test
+   or data-live; the build removes the others, and this hides them as a second guard. */
+html.st-soon [data-test], html.st-soon [data-live], html.st-test [data-soon], html.st-test [data-live], html.st-live [data-soon], html.st-live [data-test]{display:none !important}
+
+/* Join the closed test: the three steps (Google Group, Play test link, feedback email). */
+.join-steps{counter-reset:js}
+.join-step .soon{display:inline-block;margin-top:.6rem;padding:.15rem .6rem;border-radius:999px;font-size:12px;font-weight:700;background:#FDF0DC;color:#7A4A0B}
+html.dark .join-step .soon{background:rgba(229,155,56,.2);color:#F7C97B}
+
+/* Footnote under the privacy card's boxes (point 3): what bill scan sends, and the first-scan download. */
+.dz-foot{margin-top:.75rem;font-size:13px;line-height:1.6;color:#5B6676}
+html.dark .dz-foot{color:#94A3B8}
+.dz-foot sup,.dz-sup{color:#C97A12;font-weight:800}
+html.dark .dz-foot sup,html.dark .dz-sup{color:#F7C97B}
+
+/* Privacy page, built from privacy_policy.md: paragraph gaps and the 3.x sub-headings. */
+.doc p{margin:.75rem 0}
+.doc h3{font-family:'Plus Jakarta Sans','Inter',sans-serif;font-weight:800;font-size:1.05rem;margin:1.5rem 0 .25rem}
+.doc h2,.doc h3{color:#182230}
+html.dark .doc h2,html.dark .doc h3{color:#fff}
+.doc strong{color:#182230;font-weight:700}
+html.dark .doc strong{color:#FAF6EF}
+.doc mark{background:#FDF0DC;color:#7A4A0B;padding:0 .3em;border-radius:6px;font-weight:700}
+html.dark .doc mark{background:rgba(229,155,56,.25);color:#F7C97B}
+
+/* From draft v7, still used by v8: the narrow-phone heading and the "Your currency" strip (v8.css adjusts it). */
+@media (max-width:380px){.v7-h1{font-size:34px !important}}
+.v7-cur{background:#fff;border-bottom:1px solid rgba(24,34,48,.1)}
+.dark .v7-cur{background:#141D2A;border-color:rgba(255,255,255,.1)}
+.v7-wrap{max-width:72rem;margin:0 auto;padding:22px 1rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px}
+@media (min-width:640px){.v7-wrap{padding:26px 1.5rem}}
+.v7-cur h2{margin:0;font:800 20px/1.2 'Plus Jakarta Sans',Inter,sans-serif;color:#182230}
+.v7-cur p{margin:4px 0 0;max-width:30rem;font-size:15px;line-height:1.55;color:#5B6676}
+.dark .v7-cur h2{color:#fff}
+.dark .v7-cur p{color:#CBD5E1}
+.v7-cur-list{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
+.v7-cur-list li{min-width:9.5rem;padding:10px 16px;border-radius:16px;background:#FAF6EF;border:1px solid rgba(24,34,48,.1)}
+.dark .v7-cur-list li{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.12)}
+.v7-cur-list b{display:block;white-space:nowrap;font:800 20px/1.2 'Plus Jakarta Sans',Inter,sans-serif;color:#182230}
+.dark .v7-cur-list b{color:#FAF6EF}
+.v7-cur-list span{font-size:12px;font-weight:600;color:#5B6676}
+.dark .v7-cur-list span{color:#94A3B8}

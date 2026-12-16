@@ -1,0 +1,8 @@
+/* DayZento website: the privacy and terms pages' own rules (P2S9-4b, the v8 mockup's legal page head style). Loaded after tw.css. */
+body{font-family:'Inter',system-ui,sans-serif}
+.font-ui{font-family:'Plus Jakarta Sans','Inter',sans-serif}
+.doc h2{font-family:'Plus Jakarta Sans','Inter',sans-serif;font-weight:800;font-size:1.25rem;margin:2rem 0 .5rem}
+.doc p,.doc li{line-height:1.75}
+.doc ul{list-style:disc;padding-left:1.25rem}
+.doc li{margin:.3rem 0}
+:focus-visible{outline:3px solid #E59B38;outline-offset:2px}
