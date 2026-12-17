@@ -39,6 +39,10 @@ for (const width of [1280, 390]) {
   // Every in-page link has its target (the soon page has no #join or #get to go to).
   for (const a of d.querySelectorAll('a[href^="#"]')) ok(d.getElementById(a.getAttribute('href').slice(1)), `${tag} index: link to missing ${a.getAttribute('href')}`);
   if (STATE === 'soon') ok(!d.getElementById('join') && !d.getElementById('get') && !d.querySelector('a[href*="play.google.com"]'), `${tag} index: a join, get or Google Play link in the soon state`);
+  // The closed test's three links, in step order (P2S9-6b); Ronak's links are in the app repo, 2026-12-18_p2s10_1g.md section 4.
+  if (STATE === 'test') ok([...d.querySelectorAll('#join a[data-join-link]')].map(a => a.href).join(' ') ===
+    'https://groups.google.com/g/dayzento-testers https://play.google.com/apps/testing/com.dayzento.app https://play.google.com/store/apps/details?id=com.dayzento.app',
+    `${tag} index: the Join links are wrong or out of order`);
   if (d.documentElement.classList.contains('no-widget')) {
     const vis = d.body.cloneNode(true); vis.querySelectorAll('script').forEach(s => s.remove());
     ok(!/widget/i.test(vis.textContent), `${tag} index: the widget is named but the app has none`);
