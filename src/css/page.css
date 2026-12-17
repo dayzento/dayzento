@@ -35,4 +35,6 @@ details[open] .plus{transform:rotate(45deg)}
 .dz-w0{width:0%}.dz-w40{width:40%}.dz-w41{width:41%}.dz-w48{width:48%}.dz-w52{width:52%}
 .dz-minh150{min-height:150px}.dz-minh164{min-height:164px}
 .dz-ink-grad{background:linear-gradient(160deg,#354761,#151E2C 70%)}
+/* Narrowest phones (320 px): the "Join test" or "Get app" button pushed the menu button off the screen (P2S9-6b). */
+@media (max-width:359px){header .gap-2{gap:.25rem}header a[data-test],header a[data-live]{padding-left:.5rem;padding-right:.5rem}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
