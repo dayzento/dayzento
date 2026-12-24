@@ -29,6 +29,12 @@ self.addEventListener('fetch', e => {
         return res;
       })
       .catch(() => caches.match(req, { ignoreSearch: true })
-        .then(hit => hit || (req.mode === 'navigate' ? caches.match('offline.html') : Response.error())))
+        .then(hit => hit || (req.mode === 'navigate' ? savedPage(req.url) : Response.error())))
   );
 });
+
+/** A page with no saved copy under its own address: a clean address (/play) is saved as its file
+   (play.html), so try that, and only then the offline page. */
+function savedPage(url) {
+  return caches.match(new URL(url).pathname + '.html').then(page => page || caches.match('offline.html'));
+}

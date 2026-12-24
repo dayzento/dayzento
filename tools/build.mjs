@@ -202,6 +202,8 @@ for (let [f, html] of pages) {
   writeFileSync(join(OUT, f), withCsp(f, out));
 }
 for (const f of ['CNAME', '.nojekyll']) copyFileSync(join(ROOT, f), join(OUT, f));
+// Some services look for the icon only at /favicon.ico.
+copyFileSync(join(SRC, 'img', 'favicon.ico'), join(OUT, 'favicon.ico'));
 
 // tw.css: only the rules the built pages and scripts use (P2S9-4c).
 {
@@ -244,7 +246,10 @@ for (const f of walk(OUT).filter(f => f.endsWith('.html'))) {
   for (const m of html.matchAll(/\s(?:href|src)="([^"#?]+)[^"]*"/g)) {
     const u = m[1];
     if (/^(https?:|mailto:|tel:|data:|\/\/)/.test(u)) continue;
-    if (existsSync(join(OUT, dirname(f), u))) continue;
+    // One address per page: links use the clean form (/play), which GitHub Pages serves from play.html.
+    if (u.endsWith('.html')) throw new Error(`${f}: link to ${u}; use the clean address`);
+    const target = u.startsWith('/') ? join(OUT, u) : join(OUT, dirname(f), u);
+    if (existsSync(target) || existsSync(`${target}.html`)) continue;
     throw new Error(`${f}: missing ${u}`);
   }
 }

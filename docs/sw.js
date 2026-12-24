@@ -7,8 +7,8 @@
    VERSION and CORE are written by tools/build.mjs: VERSION is a hash of every file the site serves,
    so it changes exactly when a file changes, and CORE lists those files; nobody edits either by hand.
    A new VERSION re-saves every file below and deletes the old saved copies. */
-const VERSION = 'dz-fa624e572fcd';
-const CORE = ["./", "css/legal.css", "css/page.css", "css/play.css", "css/site.css", "css/tw.css", "css/v8.css", "fonts/fonts.css", "fonts/inter-latin-ext.woff2", "fonts/inter-latin.woff2", "fonts/jakarta-latin-ext.woff2", "fonts/jakarta-latin.woff2", "img/apple-touch-icon.png", "img/favicon-32.png", "img/favicon.ico", "img/favicon.svg", "img/og.png", "index.html", "js/play.js", "js/qrcode.js", "js/site.js", "js/v8.js", "offline.html", "play.html", "privacy.html", "terms.html"];
+const VERSION = 'dz-9808484a501d';
+const CORE = ["./", "css/legal.css", "css/page.css", "css/play.css", "css/site.css", "css/tw.css", "css/v8.css", "favicon.ico", "fonts/fonts.css", "fonts/inter-latin-ext.woff2", "fonts/inter-latin.woff2", "fonts/jakarta-latin-ext.woff2", "fonts/jakarta-latin.woff2", "img/apple-touch-icon.png", "img/favicon-32.png", "img/favicon-96.png", "img/favicon.ico", "img/favicon.svg", "img/og.png", "index.html", "js/play.js", "js/qrcode.js", "js/site.js", "js/v8.js", "offline.html", "play.html", "privacy.html", "terms.html"];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
@@ -29,6 +29,12 @@ self.addEventListener('fetch', e => {
         return res;
       })
       .catch(() => caches.match(req, { ignoreSearch: true })
-        .then(hit => hit || (req.mode === 'navigate' ? caches.match('offline.html') : Response.error())))
+        .then(hit => hit || (req.mode === 'navigate' ? savedPage(req.url) : Response.error())))
   );
 });
+
+/** A page with no saved copy under its own address: a clean address (/play) is saved as its file
+   (play.html), so try that, and only then the offline page. */
+function savedPage(url) {
+  return caches.match(new URL(url).pathname + '.html').then(page => page || caches.match('offline.html'));
+}
