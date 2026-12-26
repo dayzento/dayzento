@@ -224,7 +224,7 @@
     gifts: [['🎁', 'Cash or items, given and received'], ['💍', 'Weddings, Diwali, Raksha Bandhan, birthdays'], ['⏰', 'Every year or Only once reminders']],
     dues: [['🤝', 'Lent and borrowed, apart from spending'], ['🧮', 'Log part payments'], ['✅', 'Settle or Write off']],
     todo: [['🛒', 'Separate lists for each kind of errand'], ['🔍', 'Search and tick off'], ['🧹', 'Clear done items in one tap']],
-    widget: [['📲', 'Widget: today\'s spend and + Add'], ['👆', 'Hold the app icon: Add expense, Scan bill, New to-do'], ['🔒', 'App Lock before you hand over the phone'], ['💾', 'Back up to a file or Excel']]
+    widget: [['📲', 'Widget: today\'s spend and + Add'], ['👆', 'Shortcuts: hold the app icon for Add expense, Scan bill, New to-do'], ['🔒', 'App Lock before you hand over the phone'], ['💾', 'Back up to a file or Excel']]
   };
   const STEPS = [
     ['calc', 'f-calc', '01 · Built-in Math', 'Built-in + calculator', 'Add or subtract right inside the amount box. No jumping to a calculator app and typing the total twice.', 'Type <b>140 + 85 + 60</b> for three quick stall buys and save one clean total.'],

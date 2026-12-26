@@ -7,7 +7,7 @@
    VERSION and CORE are written by tools/build.mjs: VERSION is a hash of every file the site serves,
    so it changes exactly when a file changes, and CORE lists those files; nobody edits either by hand.
    A new VERSION re-saves every file below and deletes the old saved copies. */
-const VERSION = 'dz-f83734b9647f';
+const VERSION = 'dz-3269d8d7bf8c';
 const CORE = ["./", "css/legal.css", "css/page.css", "css/play.css", "css/site.css", "css/tw.css", "css/v8.css", "favicon.ico", "fonts/fonts.css", "fonts/inter-latin-ext.woff2", "fonts/inter-latin.woff2", "fonts/jakarta-latin-ext.woff2", "fonts/jakarta-latin.woff2", "img/apple-touch-icon.png", "img/favicon-32.png", "img/favicon-96.png", "img/favicon.ico", "img/favicon.svg", "img/og.png", "index.html", "js/play.js", "js/qrcode.js", "js/site.js", "js/v8.js", "offline.html", "play.html", "privacy.html", "terms.html"];
 
 self.addEventListener('install', e => {
