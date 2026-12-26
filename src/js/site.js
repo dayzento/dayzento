@@ -184,11 +184,23 @@
           <div class="mt-3 h-1.5 rounded-full bg-amber-warm"></div>
           <div data-hint class="mt-2 text-xs font-semibold text-ink-muted" aria-live="polite">Tap ₹340 or + Add</div></div>
         <div class="v8-file mx-4 mt-6"><span class="v8-file-ic" aria-hidden="true">💾</span><span><b>Backup saved</b><small>Settings › Backup and data › Export backup</small></span><span class="v8-file-ok" aria-hidden="true">✓</span></div>
+        <div data-scwrap class="v8-sc">
+          <div data-sc-menu class="v8-sc-menu" role="group" aria-label="DayZento shortcuts" hidden>
+            <button type="button" data-sc-go="→ Shortcut: Add expense opens">➕ Add expense</button>
+            <button type="button" data-sc-go="→ Shortcut: the camera opens to read a bill">📸 Scan bill</button>
+            <button type="button" data-sc-go="→ Shortcut: a new to-do opens">☑️ New to-do</button></div>
+          <button type="button" data-sc class="v8-sc-app" aria-expanded="false"><img src="img/favicon-96.png" alt="" width="48" height="48"><span>DayZento</span><small>Tap or hold</small></button></div>
         <div class="mt-auto m-4 flex justify-center"><button type="button" data-lock class="h-11 px-5 rounded-full bg-white/15 border border-white/20 text-sm font-bold">🔒 Test App Lock</button></div></div>
         <div data-curtain class="curtain absolute inset-0 bg-ink-midnight text-cream flex flex-col items-center justify-center text-center p-6 -translate-y-full z-10"><div class="text-3xl">🔒</div><div class="font-ui font-extrabold mt-2">DayZento is locked</div><div class="text-xs text-slate-400 mt-1">Hidden in recent apps · fingerprint or PIN</div><button type="button" data-unlock class="mt-5 h-11 px-5 rounded-full bg-amber-warm text-ink-deep text-sm font-bold">Unlock preview</button></div>`,
       bind(el) { const h = el.querySelector('[data-hint]'), c = el.querySelector('[data-curtain]');
         el.querySelector('[data-amt]').addEventListener('click', () => h.textContent = '→ Opens Summary with Today filter on');
         el.querySelector('[data-add]').addEventListener('click', () => h.textContent = '→ Opens Add Expense straight away');
+        /* App icon shortcuts: a tap or a long press on the icon opens the menu; choosing one says what opens. */
+        const sc = el.querySelector('[data-sc]'), menu = el.querySelector('[data-sc-menu]');
+        const show = open => { menu.hidden = !open; sc.setAttribute('aria-expanded', String(open)); };
+        sc.addEventListener('click', () => show(menu.hidden));
+        sc.addEventListener('contextmenu', e => { e.preventDefault(); show(true); });
+        menu.querySelectorAll('[data-sc-go]').forEach(b => b.addEventListener('click', () => { h.textContent = b.dataset.scGo; show(false); }));
         el.querySelector('[data-lock]').addEventListener('click', () => c.classList.remove('-translate-y-full'));
         el.querySelector('[data-unlock]').addEventListener('click', () => c.classList.add('-translate-y-full')); },
       play() {}
@@ -213,7 +225,7 @@
     gifts: [['🎁', 'Cash or items, given and received'], ['💍', 'Weddings, Diwali, Raksha Bandhan, birthdays'], ['⏰', 'Every year or Only once reminders']],
     dues: [['🤝', 'Lent and borrowed, apart from spending'], ['🧮', 'Log part payments'], ['✅', 'Settle or Write off']],
     todo: [['🛒', 'Separate lists for each kind of errand'], ['🔍', 'Search and tick off'], ['🧹', 'Clear done items in one tap']],
-    widget: [['📲', 'Widget: today\'s spend and + Add'], ['🔒', 'App Lock before you hand over the phone'], ['💾', 'Back up to a file or Excel']]
+    widget: [['📲', 'Widget: today\'s spend and + Add'], ['👆', 'Hold the app icon: Add expense, Scan bill, New to-do'], ['🔒', 'App Lock before you hand over the phone'], ['💾', 'Back up to a file or Excel']]
   };
   const STEPS = [
     ['calc', 'f-calc', '01 · Built-in Math', 'Built-in + calculator', 'Add or subtract right inside the amount box. No jumping to a calculator app and typing the total twice.', 'Type <b>140 + 85 + 60</b> for three quick stall buys and save one clean total.'],
@@ -223,16 +235,17 @@
     ['gifts', 'f-gifts', '05 · Thoughtful', 'Gifts &amp; occasions', 'Log cash or items given and received for weddings, Diwali, Raksha Bandhan and birthdays, with Every year or Only once reminders.', 'See in seconds what you gave at a cousin\'s wedding, or what came in at Diwali last year.'],
     ['dues', 'f-dues', '06 · Clean Ledgers', 'To get &amp; to pay', 'Money lent or borrowed stays apart from your spending. Log part payments, watch the balance update, then Settle or Write off.', 'Lent <b>₹5,000</b>, got ₹2,000 back on 2 Dec. Each tap logs ₹1,000 more until it\'s settled.'],
     ['todo', 'f-todo', '07 · Daily Lists', 'Categorized to-do lists', 'Separate lists for supermarket runs and home errands, with search, tick-off and one-tap cleanup of done items.', '<b>Supermarket run</b> for oil, dal and soap; <b>Home errands</b> for the gas cylinder and electrician.'],
-    ['widget', 'f-widget', '08 · Privacy &amp; Control', 'Home widget, app lock &amp; backups', 'Tap today\'s spend on the widget to open Today\'s summary, or + to add straight away. Lock the app before handing over your phone. Back up to a local file or Excel whenever you like.', 'Tap <b>+ Add</b> on the widget to jump into Add Expense, or turn on App Lock before lending your phone.']
+    ['widget', 'f-widget', '08 · Privacy &amp; Control', 'Widget, shortcuts, app lock &amp; backups', 'Tap today\'s spend on the widget to open Today\'s summary, or + to add straight away. Hold the app icon for Add expense, Scan bill or New to-do. Lock the app before handing over your phone. Back up to a local file or Excel whenever you like.', 'Tap <b>+ Add</b> on the widget to jump into Add Expense, or turn on App Lock before lending your phone.']
   ];
   /* Until the app has its Home widget (html.no-widget, set by WIDGET in tools/build.mjs), step 8 is app lock and
      backups only. It keeps the key and id "widget", so links and the Your turn box still find it. */
   if (root.classList.contains('no-widget')) {
-    PTS.widget = PTS.widget.slice(1);
+    PTS.widget = PTS.widget.slice(2);
     STEPS[7] = ['widget', 'f-widget', '08 · Privacy &amp; Control', 'App lock &amp; backups', 'Lock the app before handing over your phone. Back up to a local file or Excel whenever you like.', 'Turn on App Lock before lending your phone, and export a backup before you change phones.'];
     const full = SCREENS.widget.html;
     SCREENS.widget.html = () => {
       const t = document.createElement('template'); t.innerHTML = full();
+      t.content.querySelector('[data-scwrap]').remove(); // The shortcuts came with the widget (1.0.2).
       t.content.querySelector('[data-amt]').closest('.rounded-3xl').innerHTML = `<b class="block font-ui font-extrabold">Backup and data</b>
         <div class="flex gap-2 mt-3"><button type="button" data-bk="Backup saved to a file you choose ✓" class="flex-1 h-10 rounded-xl bg-ink-deep text-cream text-xs font-bold">Export backup</button><button type="button" data-bk="Excel file saved ✓" class="flex-1 h-10 rounded-xl border border-cream-border text-xs font-bold">Export to Excel</button></div>
         <div data-hint class="mt-2 text-xs font-semibold text-ink-muted" aria-live="polite">Your data stays yours</div>`;
