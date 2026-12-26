@@ -18,9 +18,10 @@ const arg = process.argv.indexOf('--state');
 const STATE = arg > 0 ? process.argv[arg + 1] : 'test';
 const STATES = ['soon', 'test', 'live'];
 if (!STATES.includes(STATE)) throw new Error(`--state must be soon, test or live, not ${STATE}`);
-// The Home widget is not in DayZento 1.0.0 (decisions.md, "Closed test versions revised"). Set true when 1.0.1
-// is out: data-widget lines then stay, data-nowidget lines go, and the scripts show the widget phone again.
-const WIDGET = false;
+// The Home widget came in DayZento 1.0.2 (decisions.md, "Closed test versions, second revision"). True: the
+// data-widget lines stay, data-nowidget lines go, and the scripts show the widget phone. Publish only once
+// Play shows 1.0.2 as published.
+const WIDGET = true;
 const DROP = [...STATES.filter(s => s !== STATE), WIDGET ? 'nowidget' : 'widget'];
 // Ids inside a launch-state block that the scripts look up with a null guard (checked by reading the script).
 // site.js "Google Play links, platform notes, rating, QR" (guarded in P2S9-4; querySelectorAll needs no guard).

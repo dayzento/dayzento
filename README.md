@@ -20,7 +20,7 @@ node tools/build.mjs --state test    closed test: "Join the test" (default)
 node tools/build.mjs --state live    on Google Play: "Get the app"
 ```
 
-Add `--deploy` before a push to `main`: it refuses while a placeholder is left. The Home widget is hidden until app version 1.0.1; then set `WIDGET = true` in `tools/build.mjs`.
+Add `--deploy` before a push to `main`: it refuses while a placeholder is left. The Home widget shows when `WIDGET = true` in `tools/build.mjs` (app version 1.0.2 and later).
 
 The build removes the other launch states from the page and fails on a missing file, a script that needs a removed element, "ad-free" without "in v1.0", or Bank SMS named.
 
