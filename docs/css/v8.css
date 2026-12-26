@@ -101,19 +101,12 @@
 .v8-add{border:1.5px dashed #E59B38;color:#B5651D}
 .dark .v8-add{color:#F7C97B}
 
-/* Point 13: the widget screen's "Backup saved" file card. */
-.v8-file{display:flex;align-items:center;gap:12px;border-radius:18px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);padding:12px 14px;font-size:12px}
-.v8-file b{display:block;font-size:14px}
-.v8-file small{display:block;color:#CBD5E1;font-size:11px}
-.v8-file-ic{width:36px;height:42px;flex:none;border-radius:6px 14px 6px 6px;background:#FBF7EF;color:#182230;display:grid;place-items:center;font-size:10px;font-weight:800}
-.v8-file-ok{margin-left:auto;color:#6EE7B7;font-weight:800;font-size:16px}
-
 /* App icon shortcuts on the widget phone: the icon and the menu that opens above it. */
-.v8-sc{position:relative;display:flex;justify-content:center;margin-top:20px}
+.v8-sc{position:relative;display:flex;justify-content:center;margin-top:auto;padding-top:20px}
 .v8-sc-app{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;font-weight:700;-webkit-touch-callout:none;user-select:none}
 .v8-sc-app img{width:48px;height:48px;border-radius:14px}
 .v8-sc-app small{color:#CBD5E1;font-size:11px;font-weight:600}
-.v8-sc-menu:not([hidden]){position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);width:200px;display:flex;flex-direction:column;padding:6px;border-radius:18px;background:#FBF7EF;color:#182230;box-shadow:0 12px 30px rgba(0,0,0,.35);z-index:5}
+.v8-sc-menu:not([hidden]){position:absolute;bottom:calc(100% - 12px);left:50%;transform:translateX(-50%);width:200px;display:flex;flex-direction:column;padding:6px;border-radius:18px;background:#FBF7EF;color:#182230;box-shadow:0 12px 30px rgba(0,0,0,.35);z-index:5}
 .v8-sc-menu button{min-height:44px;padding:0 12px;border-radius:12px;text-align:left;font-size:13px;font-weight:700}
 .v8-sc-menu button:hover,.v8-sc-menu button:focus-visible{background:#EADFCB}
 

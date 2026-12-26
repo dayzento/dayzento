@@ -183,7 +183,6 @@
           <button type="button" data-add class="h-11 px-4 rounded-2xl bg-ink-deep text-cream font-bold text-sm">+ Add</button></div>
           <div class="mt-3 h-1.5 rounded-full bg-amber-warm"></div>
           <div data-hint class="mt-2 text-xs font-semibold text-ink-muted" aria-live="polite">Tap ₹340 or + Add</div></div>
-        <div class="v8-file mx-4 mt-6"><span class="v8-file-ic" aria-hidden="true">💾</span><span><b>Backup saved</b><small>Settings › Backup and data › Export backup</small></span><span class="v8-file-ok" aria-hidden="true">✓</span></div>
         <div data-scwrap class="v8-sc">
           <div data-sc-menu class="v8-sc-menu" role="group" aria-label="DayZento shortcuts" hidden>
             <button type="button" data-sc-go="→ Shortcut: Add expense opens">➕ Add expense</button>
